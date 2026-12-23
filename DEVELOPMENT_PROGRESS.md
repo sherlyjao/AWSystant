@@ -1,36 +1,64 @@
-# Development Progress Report – AWSystant
+# DEVELOPMENT PROGRESS REPORT – AWSystant
 
-**Reporting period:** December 21–23, 2026
+**Reporting Period**  
+December 21–23, 2026
 
-## Project overview
+**Project Type**  
+AI-assisted VS Code extension
 
-AWSystant is a VS Code extension for following coding lessons and receiving feedback. The initial work focuses on setting up the extension and exploring how a mock AI tutor works.
+**Project Repository**  
+[GitHub – AWSystant](https://github.com/sherlyjao/AWSystant)
 
-## Development activities
+### 1. Project Overview
 
-### December 21 – Planning and setup
+AWSystant is a VS Code extension designed to help trainees follow coding lessons and receive feedback on their code.
 
-- Planned the purpose of the extension and its basic features.
-- Chose TypeScript for development.
-- Reviewed the basic structure of a VS Code extension.
+Since we are beginners in AI development, we are starting with the basic setup and a mock AI tutor.
 
-### December 22 – Basic extension setup
+### 2. Development Activities
 
-- Set up the TypeScript project and installed the required packages.
-- Created the sidebar and sample Java lesson.
-- Added buttons for checking each step.
-- Connected the buttons to a mock tutor that returns sample feedback.
-- Compiled the extension and ran five unit tests successfully.
-- Worked through VS Code launch and setup issues.
+#### Dec 21, 2026 – Project Planning and Setup
 
-### December 23 – Demo review (planned)
+- Planned the main purpose and features of AWSystant.
+- Familiarized ourselves with VS Code extension development.
+- Prepared the project structure.
+- Identified TypeScript as the programming language for the extension.
 
-- Open the sample Java file and try the step buttons.
-- Review the mock feedback and become familiar with the project files.
-- Review the setup instructions.
+#### Dec 22, 2026 – Basic Extension Development
 
-## Current status
+- Set up the TypeScript project.
+- Installed the required dependencies.
+- Created the AWSystant sidebar.
+- Added a welcome screen.
+- Created a sample Java lesson with four steps.
+- Added the **Check this step** buttons.
+- Set up a mock AI provider for basic feedback.
+- Successfully compiled the extension.
+- Ran the unit tests and passed all five tests.
+- Resolved VS Code setup and launch issues.
 
-The basic sidebar and sample lesson are working. The tutor returns preset responses. Real AI integration and PDF processing remain future work.
+#### Dec 23, 2026 – Demo Review and Familiarization (Planned)
 
-*The daily breakdown is a suggested timeline. Confirm the dates before submitting.*
+- Review the extension in VS Code.
+- Open the sample Java file.
+- Try the step checking buttons.
+- Observe the mock feedback.
+- Familiarize ourselves with the project files.
+- Update the project documentation.
+
+### 3. Current Status
+
+The basic AWSystant extension is working. The sidebar displays the sample lesson, and the mock tutor can return feedback.
+
+We are still learning how AI integration works. Real AI integration, PDF processing, and progress storage are planned for later development.
+
+### 4. Challenges Encountered
+
+- Learning how to create a VS Code extension.
+- Setting up TypeScript and dependencies.
+- Understanding how the sidebar communicates with the extension.
+- Troubleshooting VS Code launch errors.
+
+### 5. Summary
+
+We successfully set up the initial AWSystant extension and its basic features. Our current focus is understanding the project structure and learning how the mock AI feedback works.
