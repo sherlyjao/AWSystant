@@ -1,0 +1,59 @@
+{
+  "name": "awsystant",
+  "displayName": "AWSystant",
+  "publisher": "awsystant",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onView:awsystant.lesson"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "awsystant",
+          "title": "AWSystant",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "awsystant": [
+        {
+          "type": "webview",
+          "id": "awsystant.lesson",
+          "name": "Lessons"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AWSystant",
+      "properties": {
+        "awsystant.provider": {
+          "type": "string",
+          "enum": [
+            "mock"
+          ],
+          "default": "mock",
+          "description": "Review provider."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "vitest": "^2.1.0"
+  }
+}

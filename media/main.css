@@ -1,0 +1,26 @@
+body {
+  color: var(--vscode-foreground);
+  background: var(--vscode-sideBar-background);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+}
+main { padding: 4px 8px 16px; }
+button {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 7px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--vscode-button-hoverBackground); }
+button:disabled { opacity: .65; cursor: default; }
+ol { padding-left: 22px; }
+li { margin-bottom: 18px; }
+h3, h4 { margin-bottom: 4px; }
+p { margin: 6px 0; }
+.result { border: 1px solid var(--vscode-panel-border); padding: 8px; margin-top: 8px; }
+.pass { color: var(--vscode-testing-iconPassed); }
+.needs_work, .error { color: var(--vscode-editorWarning-foreground); }

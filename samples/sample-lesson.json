@@ -1,0 +1,33 @@
+{
+  "title": "Java greeting practice",
+  "steps": [
+    {
+      "id": "class",
+      "number": 1,
+      "title": "Create the class",
+      "instructions": "Create a Java class named Greeting.",
+      "expectedOutput": "A class named Greeting exists."
+    },
+    {
+      "id": "method",
+      "number": 2,
+      "title": "Add a greeting method",
+      "instructions": "Add a public method named greet that returns the string Hello.",
+      "expectedOutput": "greet() returns Hello."
+    },
+    {
+      "id": "main",
+      "number": 3,
+      "title": "Add a main method",
+      "instructions": "Add a public static void main method to Greeting.",
+      "expectedOutput": "Greeting has a main method."
+    },
+    {
+      "id": "print",
+      "number": 4,
+      "title": "Print the greeting",
+      "instructions": "In main, print the result of calling greet on a Greeting instance.",
+      "expectedOutput": "Hello"
+    }
+  ]
+}
