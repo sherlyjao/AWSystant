@@ -1,0 +1,254 @@
+{
+  "id": "git-basics",
+  "title": "Git basics",
+  "source": {
+    "file": "Invented sample",
+    "pages": "1\u20133"
+  },
+  "objectives": [
+    "Understand staging, commits and branches."
+  ],
+  "sections": [
+    {
+      "id": "basics-init",
+      "number": 1,
+      "title": "Initialize and stage",
+      "pageRef": "Sample 1",
+      "sourceRef": "Sample 1",
+      "notes": [
+        "A new repository begins with git init.",
+        "Staging selects changes for the next commit."
+      ],
+      "keyTerms": [
+        {
+          "term": "Repository",
+          "meaning": "A project tracked by Git."
+        },
+        {
+          "term": "Staging area",
+          "meaning": "The selection of changes for the next commit."
+        }
+      ],
+      "visuals": [
+        {
+          "id": "flow",
+          "type": "mermaid",
+          "title": "From files to remote",
+          "caption": "A simplified Git workflow.",
+          "mermaid": "flowchart LR\n  A[Working directory] --> B[Staging area]\n  B --> C[Local repository]\n  C --> D[Remote repository]"
+        },
+        {
+          "id": "steps",
+          "type": "steps",
+          "title": "Stage a file",
+          "caption": "Select a file for the next commit.",
+          "steps": [
+            {
+              "label": "1",
+              "detail": "Create a file."
+            },
+            {
+              "label": "2",
+              "detail": "Stage the file."
+            }
+          ]
+        }
+      ],
+      "activities": [
+        {
+          "id": "init-stage",
+          "number": 1,
+          "title": "Stage a file",
+          "instructions": "In a practice repository, stage a file and review its status.",
+          "commands": [
+            "git status"
+          ],
+          "expectedOutput": "A file is staged.",
+          "verification": {
+            "type": "git-state",
+            "commands": [
+              "git status"
+            ],
+            "expect": "A file is staged."
+          },
+          "hint": "Review the notes and compare your work with the instructions.",
+          "needsTrainerReview": false,
+          "sourceRef": "Invented sample"
+        }
+      ],
+      "quickChecks": [
+        {
+          "id": "basics-init-q1",
+          "question": "What does staging do?",
+          "options": [
+            "Select changes",
+            "Upload changes"
+          ],
+          "answerIndex": 0,
+          "explanation": "Staging selects changes for the next commit."
+        },
+        {
+          "id": "basics-init-q2",
+          "question": "What starts a repository?",
+          "options": [
+            "git init",
+            "git log"
+          ],
+          "answerIndex": 0,
+          "explanation": "git init initializes a repository."
+        }
+      ]
+    },
+    {
+      "id": "basics-commit",
+      "number": 2,
+      "title": "Committing",
+      "pageRef": "Sample 2",
+      "sourceRef": "Sample 2",
+      "notes": [
+        "A commit records the staged changes in the local repository."
+      ],
+      "keyTerms": [
+        {
+          "term": "Commit",
+          "meaning": "A recorded snapshot of staged changes."
+        }
+      ],
+      "visuals": [
+        {
+          "id": "commit-table",
+          "type": "table",
+          "title": "Git terms",
+          "caption": "Compare the working area and staging area.",
+          "table": {
+            "headers": [
+              "Area",
+              "Purpose"
+            ],
+            "rows": [
+              [
+                "Working directory",
+                "Edit files"
+              ],
+              [
+                "Staging area",
+                "Select changes"
+              ]
+            ]
+          }
+        }
+      ],
+      "activities": [
+        {
+          "id": "commit-review",
+          "number": 1,
+          "title": "Review a commit",
+          "instructions": "Describe what a commit records to your trainer.",
+          "commands": [
+            "git log --oneline"
+          ],
+          "expectedOutput": "A description of the staged changes recorded.",
+          "verification": {
+            "type": "manual",
+            "commands": [],
+            "expect": "A description of the staged changes recorded."
+          },
+          "hint": "Review the notes and compare your work with the instructions.",
+          "needsTrainerReview": true,
+          "sourceRef": "Invented sample"
+        }
+      ],
+      "quickChecks": [
+        {
+          "id": "basics-commit-q1",
+          "question": "Where are commits stored locally?",
+          "options": [
+            "Repository",
+            "Editor tab"
+          ],
+          "answerIndex": 0,
+          "explanation": "Commits are stored in the repository."
+        },
+        {
+          "id": "basics-commit-q2",
+          "question": "What goes into a normal commit?",
+          "options": [
+            "Staged changes",
+            "Every open file"
+          ],
+          "answerIndex": 0,
+          "explanation": "A normal commit records staged changes."
+        }
+      ]
+    },
+    {
+      "id": "basics-branch",
+      "number": 3,
+      "title": "Branching",
+      "pageRef": "Sample 3",
+      "sourceRef": "Sample 3",
+      "notes": [
+        "A branch points to a line of development."
+      ],
+      "keyTerms": [
+        {
+          "term": "Branch",
+          "meaning": "A movable pointer to a commit."
+        }
+      ],
+      "visuals": [
+        {
+          "id": "graph",
+          "type": "mermaid",
+          "title": "A branch and commits",
+          "caption": "A branch can diverge from the main line.",
+          "mermaid": "gitGraph\n  commit\n  branch practice\n  checkout practice\n  commit"
+        }
+      ],
+      "activities": [
+        {
+          "id": "branch-review",
+          "number": 1,
+          "title": "Review a branch",
+          "instructions": "Identify your current branch and explain it to your trainer.",
+          "commands": [
+            "git branch"
+          ],
+          "expectedOutput": "The current branch is identified.",
+          "verification": {
+            "type": "git-state",
+            "commands": [
+              "git status"
+            ],
+            "expect": "The current branch is identified."
+          },
+          "hint": "Review the notes and compare your work with the instructions.",
+          "needsTrainerReview": false,
+          "sourceRef": "Invented sample"
+        }
+      ],
+      "quickChecks": [
+        {
+          "id": "basics-branch-q1",
+          "question": "What does a branch point to?",
+          "options": [
+            "A commit",
+            "A remote URL"
+          ],
+          "answerIndex": 0,
+          "explanation": "A branch points to a commit."
+        },
+        {
+          "id": "basics-branch-q2",
+          "question": "Can branches diverge?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answerIndex": 0,
+          "explanation": "Branches can develop independently."
+        }
+      ]
+    }
+  ]
+}

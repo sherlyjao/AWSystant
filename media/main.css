@@ -1,26 +1,19 @@
-body {
-  color: var(--vscode-foreground);
-  background: var(--vscode-sideBar-background);
-  font-family: var(--vscode-font-family);
-  font-size: var(--vscode-font-size);
-}
-main { padding: 4px 8px 16px; }
-button {
-  display: block;
-  width: 100%;
-  margin: 6px 0;
-  padding: 7px;
-  border: 1px solid var(--vscode-button-border, transparent);
-  color: var(--vscode-button-foreground);
-  background: var(--vscode-button-background);
-  cursor: pointer;
-}
+body { color: var(--vscode-foreground); background: var(--vscode-sideBar-background); font: var(--vscode-font-size) var(--vscode-font-family); }
+main { padding: 4px 8px 18px; overflow-wrap: anywhere; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.badge { border: 1px solid var(--vscode-badge-background); border-radius: 10px; padding: 2px 7px; font-size: .85em; }
+button { display: block; width: 100%; margin: 6px 0; padding: 7px; border: 1px solid var(--vscode-button-border, transparent); color: var(--vscode-button-foreground); background: var(--vscode-button-background); cursor: pointer; }
 button:hover:not(:disabled) { background: var(--vscode-button-hoverBackground); }
-button:disabled { opacity: .65; cursor: default; }
-ol { padding-left: 22px; }
-li { margin-bottom: 18px; }
-h3, h4 { margin-bottom: 4px; }
+button:disabled { opacity: .6; cursor: default; }
+button:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px solid var(--vscode-focusBorder); }
+.card { border: 1px solid var(--vscode-panel-border); padding: 8px; margin: 10px 0; }
+h2, h3, h4 { margin: 10px 0 5px; }
 p { margin: 6px 0; }
-.result { border: 1px solid var(--vscode-panel-border); padding: 8px; margin-top: 8px; }
-.pass { color: var(--vscode-testing-iconPassed); }
-.needs_work, .error { color: var(--vscode-editorWarning-foreground); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; }
+pre { white-space: pre-wrap; background: var(--vscode-textCodeBlock-background); padding: 6px; }
+progress, textarea { width: 100%; box-sizing: border-box; }
+textarea { color: var(--vscode-input-foreground); background: var(--vscode-input-background); }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid var(--vscode-panel-border); padding: 4px; text-align: left; }
+.error { color: var(--vscode-errorForeground); }

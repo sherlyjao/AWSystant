@@ -39,8 +39,44 @@
           ],
           "default": "mock",
           "description": "Review provider."
+        },
+        "awsystant.lessonsPath": {
+          "type": "string",
+          "default": "samples/lessons",
+          "description": "Folder containing lesson JSON files. Relative to the workspace or extension folder."
+        },
+        "awsystant.mockScenario": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "alwaysPass",
+            "alwaysFail",
+            "invalidJson",
+            "slow",
+            "error"
+          ],
+          "default": "normal",
+          "description": "Mock tutor behavior for testing."
         }
       }
+    },
+    "commands": [
+      {
+        "command": "awsystant.explainSelection",
+        "title": "AWSystant: Explain selection"
+      },
+      {
+        "command": "awsystant.resetProgress",
+        "title": "AWSystant: Reset progress"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "awsystant.explainSelection",
+          "when": "editorHasSelection"
+        }
+      ]
     }
   },
   "scripts": {

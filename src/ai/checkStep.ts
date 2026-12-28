@@ -14,7 +14,7 @@ export async function checkStep(provider: LLMProvider, system: string,
   step: LessonStep, code: string): Promise<CheckResult> {
   const request = {
     system,
-    user: JSON.stringify({ instructions: step.instructions, expectedOutput: step.expectedOutput, code }),
+    user: JSON.stringify({ instructions: step.instructions, expectedOutput: step.expectedOutput, code, title: step.title, passed: code.includes(step.expectedOutput ?? step.title), expected: step.expectedOutput, actual: code }),
     json: true
   };
   for (let attempt = 0; attempt < 2; attempt++) {

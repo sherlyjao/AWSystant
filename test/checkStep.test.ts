@@ -16,9 +16,9 @@ describe('checking steps', () => {
     await expect(checkStep({ complete }, 'system', step, '')).rejects.toThrow('Please try');
     expect(complete).toHaveBeenCalledTimes(2);
   });
-  it('alternates mock results', async () => {
+  it('uses the supplied text for deterministic mock results', async () => {
     const provider = new MockProvider();
-    expect((await checkStep(provider, '', step, '')).status).toBe('pass');
+    expect((await checkStep(provider, '', step, 'Class')).status).toBe('pass');
     expect((await checkStep(provider, '', step, '')).status).toBe('needs_work');
   });
 });
