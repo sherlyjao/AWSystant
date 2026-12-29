@@ -68,6 +68,10 @@
       {
         "command": "awsystant.resetProgress",
         "title": "AWSystant: Reset progress"
+      },
+      {
+        "command": "awsystant.openFullView",
+        "title": "AWSystant: Open in full view"
       }
     ],
     "menus": {
@@ -81,15 +85,18 @@
   },
   "scripts": {
     "compile": "tsc -p .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "preview": "npm run compile && node scripts/preview.cjs",
+    "vendor:mermaid": "node scripts/vendor-mermaid.cjs"
   },
   "dependencies": {
+    "mermaid": "^13.0.0",
     "zod": "^3.24.0"
   },
   "devDependencies": {
-    "typescript": "^5.7.0",
     "@types/node": "^20.0.0",
     "@types/vscode": "^1.90.0",
+    "typescript": "^5.7.0",
     "vitest": "^2.1.0"
   }
 }

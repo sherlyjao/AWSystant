@@ -32,9 +32,14 @@ export class MockProvider implements LLMProvider {
         summary: 'You passed ' + input.passed + ' steps and answered ' + input.correct + ' of ' + input.quizTotal + ' quiz questions correctly.'
       });
     }
-    if (input.kind === 'ask') return JSON.stringify({
-      answer: 'Review the notes and examples in this section, then try the next activity.'
-    });
+    if (input.kind === 'ask') {
+      const question = String(input.question ?? '').toLowerCase();
+      const commands: { command: string; whatItDoes: string }[] = Array.isArray(input.commands) ? input.commands : [];
+      const match = commands.find(c => question.includes(c.command.toLowerCase())) ||
+        commands.find(c => c.command.split(/\s+/).slice(1).some(part => part.length > 2 && question.includes(part.toLowerCase())));
+      return JSON.stringify({ answer: match ? match.whatItDoes :
+        'The mock tutor can explain commands listed in this section. Try asking about one of those commands.' });
+    }
     const passed = this.scenario === 'alwaysPass' || (this.scenario !== 'alwaysFail' && input.passed === true);
     return JSON.stringify(passed ? {
       status: 'pass', correct: ['You completed ' + String(input.title ?? 'the step') + '.'],

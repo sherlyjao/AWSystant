@@ -26,7 +26,6 @@ The first command prints counts and approximate word sizes. The second uses the 
 To select one PDF or limit the number of chunks, use
 
 ```bash
-npm run generate -- --only "GIT.pdf" --limit 1
 ```
 
 Results are cached in `.cache/`. Failed chunks are recorded in `out/errors.json`. A run with errors exits with a nonzero status.
@@ -44,3 +43,10 @@ npm run generate -- --confirm-external
 ```
 
 The tool never runs verification commands. Their permitted forms are checked as lesson data. The extension integration is a later step.
+
+## Exercise mode
+
+Build with `npm run build`, then run `PROVIDER=mock npm run generate -- --kind exercise`.
+Add `--dry-run` to see counts before generating. Draft JSON and Markdown go to
+`out/exercises/`. The mock extracts numbered items where available and marks them
+for trainer review. It cannot reliably infer acceptance criteria from prose or images.

@@ -1,252 +1,201 @@
 {
   "id": "git-basics",
-  "title": "Git basics",
+  "title": "Practice workspace",
   "source": {
-    "file": "Invented sample",
-    "pages": "1\u20133"
+    "file": "Original practice guide",
+    "pages": "1–2"
   },
   "objectives": [
-    "Understand staging, commits and branches."
+    "Set up and review the practice workspace."
   ],
   "sections": [
     {
-      "id": "basics-init",
+      "id": "setup",
       "number": 1,
-      "title": "Initialize and stage",
-      "pageRef": "Sample 1",
-      "sourceRef": "Sample 1",
-      "notes": [
-        "A new repository begins with git init.",
-        "Staging selects changes for the next commit."
-      ],
-      "keyTerms": [
-        {
-          "term": "Repository",
-          "meaning": "A project tracked by Git."
-        },
-        {
-          "term": "Staging area",
-          "meaning": "The selection of changes for the next commit."
-        }
-      ],
+      "title": "Set up the workspace",
+      "pageRef": "Practice guide",
+      "sourceRef": "Practice guide, section 1",
+      "notes": [],
+      "keyTerms": [],
       "visuals": [
         {
-          "id": "flow",
+          "id": "workspace-flow",
           "type": "mermaid",
-          "title": "From files to remote",
-          "caption": "A simplified Git workflow.",
-          "mermaid": "flowchart LR\n  A[Working directory] --> B[Staging area]\n  B --> C[Local repository]\n  C --> D[Remote repository]"
-        },
+          "title": "Workspace structure",
+          "caption": "The practice folder contains the local repository.",
+          "mermaid": "flowchart TD\n A[Practice folder] --> B[Working files]\n A --> C[Local repository]"
+        }
+      ],
+      "commandExplainers": [
         {
-          "id": "steps",
-          "type": "steps",
-          "title": "Stage a file",
-          "caption": "Select a file for the next commit.",
-          "steps": [
+          "command": "git init",
+          "whereToRun": "Terminal",
+          "whatItDoes": "Creates a Git repository in the current practice folder.",
+          "parts": [
             {
-              "label": "1",
-              "detail": "Create a file."
+              "part": "git",
+              "meaning": "Runs Git."
             },
             {
-              "label": "2",
-              "detail": "Stage the file."
+              "part": "init",
+              "meaning": "Initializes the repository."
             }
-          ]
+          ],
+          "sourceRef": "Practice guide, section 1",
+          "watchOut": "Use the practice folder for this example."
         }
       ],
       "activities": [
         {
-          "id": "init-stage",
+          "id": "initialize",
           "number": 1,
-          "title": "Stage a file",
-          "instructions": "In a practice repository, stage a file and review its status.",
+          "title": "Initialize the practice folder",
+          "instructions": "In the practice folder, initialize the repository.",
           "commands": [
-            "git status"
+            "git init"
           ],
-          "expectedOutput": "A file is staged.",
-          "verification": {
-            "type": "git-state",
-            "commands": [
-              "git status"
-            ],
-            "expect": "A file is staged."
-          },
-          "hint": "Review the notes and compare your work with the instructions.",
-          "needsTrainerReview": false,
-          "sourceRef": "Invented sample"
-        }
-      ],
-      "quickChecks": [
-        {
-          "id": "basics-init-q1",
-          "question": "What does staging do?",
-          "options": [
-            "Select changes",
-            "Upload changes"
-          ],
-          "answerIndex": 0,
-          "explanation": "Staging selects changes for the next commit."
-        },
-        {
-          "id": "basics-init-q2",
-          "question": "What starts a repository?",
-          "options": [
-            "git init",
-            "git log"
-          ],
-          "answerIndex": 0,
-          "explanation": "git init initializes a repository."
-        }
-      ]
-    },
-    {
-      "id": "basics-commit",
-      "number": 2,
-      "title": "Committing",
-      "pageRef": "Sample 2",
-      "sourceRef": "Sample 2",
-      "notes": [
-        "A commit records the staged changes in the local repository."
-      ],
-      "keyTerms": [
-        {
-          "term": "Commit",
-          "meaning": "A recorded snapshot of staged changes."
-        }
-      ],
-      "visuals": [
-        {
-          "id": "commit-table",
-          "type": "table",
-          "title": "Git terms",
-          "caption": "Compare the working area and staging area.",
-          "table": {
-            "headers": [
-              "Area",
-              "Purpose"
-            ],
-            "rows": [
-              [
-                "Working directory",
-                "Edit files"
+          "commandExplainers": [
+            {
+              "command": "git init",
+              "whereToRun": "Terminal",
+              "whatItDoes": "Creates a Git repository in the current practice folder.",
+              "parts": [
+                {
+                  "part": "git",
+                  "meaning": "Runs Git."
+                },
+                {
+                  "part": "init",
+                  "meaning": "Initializes the repository."
+                }
               ],
-              [
-                "Staging area",
-                "Select changes"
-              ]
-            ]
-          }
-        }
-      ],
-      "activities": [
-        {
-          "id": "commit-review",
-          "number": 1,
-          "title": "Review a commit",
-          "instructions": "Describe what a commit records to your trainer.",
-          "commands": [
-            "git log --oneline"
+              "sourceRef": "Practice guide, section 1",
+              "watchOut": "Use the practice folder for this example."
+            }
           ],
-          "expectedOutput": "A description of the staged changes recorded.",
+          "expectedOutput": null,
           "verification": {
             "type": "manual",
             "commands": [],
-            "expect": "A description of the staged changes recorded."
+            "expect": ""
           },
-          "hint": "Review the notes and compare your work with the instructions.",
+          "hint": "Use the practice folder described in the guide.",
           "needsTrainerReview": true,
-          "sourceRef": "Invented sample"
+          "sourceRef": "Practice guide, section 1"
         }
       ],
       "quickChecks": [
         {
-          "id": "basics-commit-q1",
-          "question": "Where are commits stored locally?",
+          "id": "setup-init",
+          "question": "What does git init do in this practice folder?",
           "options": [
-            "Repository",
-            "Editor tab"
+            "Creates a local Git repository",
+            "Uploads the folder to a remote",
+            "Shows the current status"
           ],
           "answerIndex": 0,
-          "explanation": "Commits are stored in the repository."
+          "explanation": "git init creates the local repository in the current folder."
         },
         {
-          "id": "basics-commit-q2",
-          "question": "What goes into a normal commit?",
+          "id": "setup-location",
+          "question": "Where should you run the command in this example?",
           "options": [
-            "Staged changes",
-            "Every open file"
+            "In the practice folder",
+            "In the browser address bar",
+            "In the VS Code settings search"
           ],
           "answerIndex": 0,
-          "explanation": "A normal commit records staged changes."
+          "explanation": "Use the terminal in the practice folder for this example."
         }
       ]
     },
     {
-      "id": "basics-branch",
-      "number": 3,
-      "title": "Branching",
-      "pageRef": "Sample 3",
-      "sourceRef": "Sample 3",
-      "notes": [
-        "A branch points to a line of development."
-      ],
-      "keyTerms": [
+      "id": "review",
+      "number": 2,
+      "title": "Review the workspace",
+      "pageRef": "Practice guide",
+      "sourceRef": "Practice guide, section 2",
+      "notes": [],
+      "keyTerms": [],
+      "visuals": [],
+      "commandExplainers": [
         {
-          "term": "Branch",
-          "meaning": "A movable pointer to a commit."
-        }
-      ],
-      "visuals": [
-        {
-          "id": "graph",
-          "type": "mermaid",
-          "title": "A branch and commits",
-          "caption": "A branch can diverge from the main line.",
-          "mermaid": "gitGraph\n  commit\n  branch practice\n  checkout practice\n  commit"
+          "command": "git status",
+          "whereToRun": "Terminal",
+          "whatItDoes": "Shows the current state of the practice repository.",
+          "parts": [
+            {
+              "part": "git",
+              "meaning": "Runs Git."
+            },
+            {
+              "part": "status",
+              "meaning": "Shows the repository status."
+            }
+          ],
+          "sourceRef": "Practice guide, section 2"
         }
       ],
       "activities": [
         {
-          "id": "branch-review",
+          "id": "review-status",
           "number": 1,
-          "title": "Review a branch",
-          "instructions": "Identify your current branch and explain it to your trainer.",
+          "title": "Review status",
+          "instructions": "Check the status in the practice folder.",
           "commands": [
-            "git branch"
+            "git status"
           ],
-          "expectedOutput": "The current branch is identified.",
+          "commandExplainers": [
+            {
+              "command": "git status",
+              "whereToRun": "Terminal",
+              "whatItDoes": "Shows the current state of the practice repository.",
+              "parts": [
+                {
+                  "part": "git",
+                  "meaning": "Runs Git."
+                },
+                {
+                  "part": "status",
+                  "meaning": "Shows the repository status."
+                }
+              ],
+              "sourceRef": "Practice guide, section 2"
+            }
+          ],
+          "expectedOutput": null,
           "verification": {
-            "type": "git-state",
-            "commands": [
-              "git status"
-            ],
-            "expect": "The current branch is identified."
+            "type": "manual",
+            "commands": [],
+            "expect": ""
           },
-          "hint": "Review the notes and compare your work with the instructions.",
-          "needsTrainerReview": false,
-          "sourceRef": "Invented sample"
+          "hint": "Use the practice folder described in the guide.",
+          "needsTrainerReview": true,
+          "sourceRef": "Practice guide, section 2"
         }
       ],
       "quickChecks": [
         {
-          "id": "basics-branch-q1",
-          "question": "What does a branch point to?",
+          "id": "review-status-check",
+          "question": "Which command shows the repository status?",
           "options": [
-            "A commit",
-            "A remote URL"
+            "git init",
+            "git status",
+            "git --version"
           ],
-          "answerIndex": 0,
-          "explanation": "A branch points to a commit."
+          "answerIndex": 1,
+          "explanation": "git status shows the current state of the repository."
         },
         {
-          "id": "basics-branch-q2",
-          "question": "Can branches diverge?",
+          "id": "review-purpose",
+          "question": "What should you review after running git status?",
           "options": [
-            "Yes",
-            "No"
+            "The repository status shown in the terminal",
+            "The browser history",
+            "The VS Code color theme"
           ],
           "answerIndex": 0,
-          "explanation": "Branches can develop independently."
+          "explanation": "The status output describes the current state of the repository."
         }
       ]
     }

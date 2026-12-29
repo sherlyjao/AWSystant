@@ -1,43 +1,42 @@
 # AWSystant
 
-A VS Code side panel for practicing numbered coding lessons. Phase 1 uses a sample lesson and a mock tutor. The mock alternates between Pass and Needs work regardless of your code.
+AWSystant is a VS Code panel for working through coding lessons and practice exercises. The current trainee view uses the MockProvider. The sample content is invented for this project.
 
-## Run the demo
+## Open the extension
 
-1. Install Node.js (version 20 or newer) and VS Code.
-2. Open this `awsystant` folder in VS Code.
-3. Open the terminal and run `npm install`. This downloads the project packages.
-4. Run `npm run compile` to turn TypeScript into JavaScript.
-5. Press F5. A second VS Code window, called the Extension Development Host, opens.
-6. In the second window, select the AWSystant icon in the Activity Bar and click **Load sample lesson**.
-7. Open a Java file in that window. Click **Check this step**. Select some text first if you want the check to use only that selection.
+1. Open this folder in VS Code with Node.js 20 or newer installed.
+2. Run `npm install` and `npm run compile` in the terminal.
+3. Press F5 to open the Extension Development Host.
+4. Select AWSystant in the activity bar and open Lessons.
 
-You should see four steps and a feedback card after each check. Repeated checks alternate between the two mock results. The module buttons are placeholders.
+Use Continue to open a card deck. Back, Next, the arrow keys and Map move between cards. The panel remembers your last card. The palette button changes the colors. Run **AWSystant: Open in full view** from the Command Palette for an editor tab.
 
-## Development
+## Try the browser preview
 
-After editing TypeScript, run `npm run compile` again before launching. Run `npm test` for the unit tests.
+Run `npm run preview` and open http://127.0.0.1:4173. Resize the browser to compare the narrow and wide layouts. Direct sample links are available for [commands](http://127.0.0.1:4173/?scene=command), [quiz questions](http://127.0.0.1:4173/?scene=quiz), [asking the tutor](http://127.0.0.1:4173/?scene=ask), [manual review](http://127.0.0.1:4173/?scene=manual) and [diagrams](http://127.0.0.1:4173/?scene=diagram).
 
-The extension host reads the lesson and editor text and sends review requests to the mock provider. The panel displays messages from the host. No real AI service, PDF import, code execution or automatic editing is included.
+The trainee view keeps additional background on the introduction card when it adds information. Repeated notes do not get their own cards. Quick checks show feedback after an answer is selected. The mock tutor can explain commands listed in the current section.
 
-## Packages
+## Commands and review
 
-- TypeScript compiles the extension.
-- @types/node and @types/vscode provide type information for the host APIs.
-- Zod validates lesson data and review replies.
-- Vitest runs the unit tests.
+Command cards show the command, where to run it when known, an explanation and selectable parts. Expected output and tips appear when supplied. Activity commands have an **Explain this command** disclosure. Diagrams appear for setup or structure and can be enlarged with the expand button or by selecting the diagram.
 
-## File guide
+A manual activity displays **Waiting for trainer review**. Trainees cannot mark it complete. It does not prevent moving to the next card. The summary and exported progress list manual activities as pending trainer review. A future trainer-side feature may record a trainer's decision. That feature is not built yet.
 
-- `package.json` describes the extension, its sidebar, setting and commands for building it. The lockfile records the installed package versions.
-- `tsconfig.json` tells TypeScript where to find source files and where to put compiled JavaScript.
-- `.gitignore` keeps generated files out of Git; `.vscodeignore` controls what a future extension package includes.
-- `AGENTS.md` records the project rules. `.vscode/launch.json` configures the F5 launch.
-- `src/extension.ts` registers the sidebar when VS Code activates the extension.
-- `src/panel/AwsystantViewProvider.ts` connects the sidebar to the host. `src/panel/messages.ts` defines the messages they exchange.
-- `src/lessons/lessonTypes.ts` describes lessons and steps. `src/lessons/lessonLoader.ts` reads and checks lesson JSON.
-- `src/ai/LLMProvider.ts` describes the tutor interface and feedback. `src/ai/MockProvider.ts` supplies alternating sample replies.
-- `src/ai/checkStep.ts` builds the review request and validates replies. `src/ai/prompts/check.md` contains the tutor instructions.
-- `media/main.js` draws the panel and handles clicks. `media/main.css` styles it using VS Code colors, and `media/icon.svg` supplies its sidebar icon.
-- `samples/sample-lesson.json` contains the four practice steps.
-- `test/lessonLoader.test.ts` checks lesson loading. `test/checkStep.test.ts` checks reply validation, retry and mock results.
+Automatic activity checking is unavailable in the current extension checkout. A nonmanual activity can request a check, but the panel reports that it is unavailable. The mock preview and tests do not run commands in a trainee workspace.
+
+## Lesson data
+
+The default sample folder is `samples/lessons/`. Set `awsystant.lessonsPath` in VS Code to use another folder. Lessons and exercises can include optional `commandExplainers` on a section or activity.
+
+Each explainer has `command`, `whatItDoes`, `parts` and `sourceRef`. Optional fields include `whereToRun`, `expectedOutput` and `watchOut`. A part has a `part` and a `meaning`. Set the meaning to null and `needsTrainerReview` to true when the source does not explain it.
+
+Supported visuals are Mermaid diagrams, steps and tables. Older unsupported visual types are skipped with a console warning. Select **Enlarge** to open a visual, then use Escape, the close button or the surrounding backdrop to close it.
+
+## Generate drafts
+
+The separate [lesson generator](tools/lesson-gen/README.md) prepares drafts from local PDFs. Use the mock provider first and review drafts with a trainer. Keep internal materials and generated files in the ignored folders. External AI requires the existing explicit approval settings and is not used by this preview.
+
+## Project guide
+
+See [TESTING.md](TESTING.md) for the walkthrough and [the file guide](docs/view-guide.md) for a plain-language explanation of the changed files. Sample screenshots are in [docs/screenshots](docs/screenshots/).

@@ -3,27 +3,35 @@ import { resolve } from 'node:path';
 import { loadTraineeLessons } from '../src/lessons/traineeLoader';
 import { completeJson } from '../src/ai/completeJson';
 import { MockProvider } from '../src/ai/MockProvider';
-import { emptyProgress, recordCheck, sectionStatus, stats } from '../src/state/progress';
+import { emptyProgress, recordActivityCheck, sectionStatus, stats, progressSnapshot } from '../src/state/progress';
 import { isPanelMessage } from '../src/panel/messages';
 import { z } from 'zod';
 
 describe('trainee lessons', () => {
   it('loads both sample lessons and tracks progress', async () => {
     const lessons = await loadTraineeLessons(resolve('samples/lessons'));
-    expect(lessons.map(l => l.title)).toEqual(['Git basics', 'Practice exercise']);
+    expect(lessons.map(l => l.title)).toEqual(['Practice workspace', 'Practice exercise']);
     const section = lessons[0].sections[0];
-    const p = recordCheck(emptyProgress(), section.activities[0].id, true);
-    expect(sectionStatus(section, p)).toBe('done');
-    expect(stats(lessons[0], p).passed).toBe(1);
+    const p = recordActivityCheck(emptyProgress(), section.activities[0], true);
+    expect(sectionStatus(section, p)).toBe('not started');
+    expect(stats(lessons[0], p).passed).toBe(0);
+    expect(stats(lessons[0], p).pendingTrainerReview).toHaveLength(2);
+    expect(progressSnapshot(lessons, {})[lessons[0].id].pendingTrainerReview).toHaveLength(2);
   });
   it('validates messages', () => {
     expect(isPanelMessage({ type: 'ready' })).toBe(true);
+    expect(isPanelMessage({ type: 'manual', lessonId: 'a', activityId: 'b' })).toBe(false);
     expect(isPanelMessage({ type: 'answer', index: '0' })).toBe(false);
   });
 });
 
 describe('mock replies', () => {
   const schema = z.object({ answer: z.string() });
+  it('answers a trainee question using the section command explanation', async () => {
+    const answer = await completeJson(new MockProvider(), { kind: 'ask', question: 'What does git status do?',
+      commands: [{ command: 'git status', whatItDoes: 'Shows the practice repository status.' }] }, schema);
+    expect(answer.answer).toBe('Shows the practice repository status.');
+  });
   it('retries malformed JSON once', async () => {
     const complete = vi.fn().mockResolvedValueOnce('{').mockResolvedValueOnce('{"answer":"ok"}');
     expect(await completeJson({ complete }, {}, schema)).toEqual({ answer: 'ok' });
@@ -46,4 +54,15 @@ describe('mock replies', () => {
       expect(JSON.parse(await response).answer).toBeTruthy();
     } finally { vi.useRealTimers(); }
   });
+});
+
+it('keeps manual activities pending even when older progress marked them passed', async () => {
+  const [lesson] = await loadTraineeLessons(resolve('samples/lessons'));
+  const activity = lesson.sections[0].activities[0];
+  const legacy = { activities: { [activity.id]: { status: 'pass' as const, attempts: 1 } }, answers: {} };
+  expect(recordActivityCheck(emptyProgress(), activity, true)).toEqual(emptyProgress());
+  expect(stats(lesson, legacy).passed).toBe(0);
+  const snapshot = progressSnapshot([lesson], { [lesson.id]: legacy })[lesson.id];
+  expect(snapshot.activities[activity.id]).toBeUndefined();
+  expect(snapshot.pendingTrainerReview?.[0].status).toBe('pending trainer review');
 });

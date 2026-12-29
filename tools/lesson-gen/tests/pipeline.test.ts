@@ -9,6 +9,15 @@ import { lessonSchema } from '../src/schema';
 import { assemble } from '../src/assemble';
 
 describe('lesson pipeline', () => {
+  it('copies invented command lines into reviewable explainers', async () => {
+    const chunk = { file: 'practice.pdf', pages: [2], title: 'Practice',
+      text: 'Practice\n$ npm run demo\n```sh\ngit status\n```\nUse `npm run demo` again.' };
+    const reply = await new MockProvider().complete({ system: '',
+      user: JSON.stringify({ chunk, number: 1, id: 'practice' }), json: true });
+    const explainers = JSON.parse(reply).sections[0].commandExplainers;
+    expect(explainers.map((e: { command: string }) => e.command)).toEqual(['npm run demo', 'git status']);
+    expect(explainers.every((e: { needsTrainerReview: boolean }) => e.needsTrainerReview)).toBe(true);
+  });
   it('reads the synthetic PDF with page numbers', async () => {
     const m = await readPdf(join(__dirname, 'fixtures/sample.pdf'), 'sample.pdf');
     expect(m.pages[0].number).toBe(1);

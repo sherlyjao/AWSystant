@@ -20,7 +20,7 @@ export function assemble(file: string, parts: { chunk: Chunk; lesson: Lesson }[]
   }));
   const pages = [...new Set(parts.flatMap(p => p.chunk.pages))];
   return lessonSchema.parse({
-    id, title: file.replace(/\.pdf$/i, ''), source: { file, pages: pageRef(pages) },
+    id, kind: 'lesson', title: file.replace(/\.pdf$/i, ''), source: { file, pages: pageRef(pages) },
     objectives: [...new Set(parts.flatMap(p => p.lesson.objectives))], sections
   });
 }
@@ -30,6 +30,12 @@ export function markdown(lesson: Lesson): string {
   if (lesson.objectives.length) lines.push('## Objectives', ...lesson.objectives.map(x => '- ' + x), '');
   for (const s of lesson.sections) {
     lines.push('## ' + s.number + '. ' + s.title, '', 'Pages ' + s.pageRef, '', ...s.notes, '');
+    for (const c of s.commandExplainers ?? []) {
+      lines.push('### Command', '', '```', c.command, '```', c.whatItDoes,
+        ...c.parts.map(p => '- ' + p.part + ': ' + (p.meaning ?? 'Trainer review')),
+        ...(c.expectedOutput ? ['Expected output: ' + c.expectedOutput] : []),
+        ...(c.watchOut ? ['Watch out: ' + c.watchOut] : []), 'Source: ' + c.sourceRef, '');
+    }
     for (const term of s.keyTerms) lines.push('- ' + term.term + ': ' + term.meaning);
     for (const v of s.visuals) {
       lines.push('### ' + v.title, '', v.caption, '');
@@ -40,6 +46,10 @@ export function markdown(lesson: Lesson): string {
     for (const a of s.activities) {
       lines.push('### ' + a.number + '. ' + a.title, '', a.instructions, '');
       if (a.commands.length) lines.push('```', ...a.commands, '```', '');
+      for (const c of a.commandExplainers ?? []) {
+        lines.push('Command: ' + c.command, c.whatItDoes,
+          ...c.parts.map(p => '- ' + p.part + ': ' + (p.meaning ?? 'Trainer review')), 'Source: ' + c.sourceRef);
+      }
       lines.push('Expected output: ' + (a.expectedOutput ?? 'Not specified'),
         'Verification: ' + a.verification.type, 'Hint: ' + a.hint,
         'Source: ' + a.sourceRef, 'Trainer review: ' + (a.needsTrainerReview ? 'Required' : 'No'), '');

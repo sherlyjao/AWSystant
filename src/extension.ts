@@ -6,6 +6,12 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     vscode.window.registerWebviewViewProvider('awsystant.lesson', panel),
     vscode.commands.registerCommand('awsystant.explainSelection', () => panel.explainSelection()),
-    vscode.commands.registerCommand('awsystant.resetProgress', () => panel.resetProgress())
+    vscode.commands.registerCommand('awsystant.resetProgress', () => panel.resetProgress()),
+    vscode.commands.registerCommand('awsystant.openFullView', () => {
+      const full = vscode.window.createWebviewPanel('awsystant.full', 'AWSystant', vscode.ViewColumn.One, {
+        enableScripts: true, localResourceRoots: [vscode.Uri.joinPath(context.extensionUri, 'media')]
+      });
+      new AwsystantViewProvider(context).resolveWebviewView(full);
+    })
   );
 }

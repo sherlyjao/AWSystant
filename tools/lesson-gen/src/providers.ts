@@ -34,10 +34,60 @@ export class OpenAIProvider implements LLMProvider {
   }
 }
 
+// Copy command lines from the source without guessing their meaning.
+function sourceCommands(chunk: Chunk) {
+  const sourceRef = chunk.file + ' p. ' + pageRef(chunk.pages);
+  const commands: { command: string; terminal: boolean }[] = [];
+  let inFence = false, shellBlock = false;
+  for (const line of chunk.text.split('\n')) {
+    const fence = /^\s*```(\w*)\s*$/.exec(line);
+    if (fence) {
+      if (inFence) { inFence = false; shellBlock = false; }
+      else { inFence = true; shellBlock = ['', 'bash', 'sh', 'shell', 'zsh', 'terminal'].includes(fence[1].toLowerCase()); }
+      continue;
+    }
+    const prompt = /^\s*\$\s+(.+)$/.exec(line);
+    const plain = /^\s*((?:git|npm|node)\s+.+)$/.exec(line);
+    const inline = [...line.matchAll(/`((?:git|npm|node)\s+[^`]+)`/g)].map(m => m[1]);
+    const found = prompt ? [prompt[1]] : plain ? [plain[1]] : shellBlock && line.trim() ? [line.trim()] : inline;
+    for (const value of found) {
+      const command = value.trim();
+      if (!commands.some(c => c.command === command)) commands.push({ command, terminal: !!prompt || shellBlock });
+    }
+  }
+  return commands.map(({ command, terminal }) => {
+    const parts = command.match(/"[^"]*"|'[^']*'|\S+/g) ?? [];
+    return { command, ...(terminal ? { whereToRun: 'Terminal' } : {}),
+      whatItDoes: 'Ask your trainer to explain this command.',
+      parts: parts.map(part => ({ part, meaning: null })), sourceRef, needsTrainerReview: true };
+  });
+}
+
 // The mock copies excerpts and numbered steps from the supplied chunk.
 export class MockProvider implements LLMProvider {
   async complete(request: CompletionRequest): Promise<string> {
-    const { chunk, number, id } = JSON.parse(request.user) as { chunk: Chunk; number: number; id: string };
+    const input = JSON.parse(request.user) as { kind?: string; chunk: Chunk; number: number; id: string };
+    const { chunk, number, id } = input;
+    if (input.kind === 'exercise') {
+      const page = pageRef(chunk.pages);
+      const lines = chunk.text.split('\n').filter(Boolean);
+      const numbered = lines.flatMap(line => {
+        const match = /^(\d+)[.)]\s+(.+)$/.exec(line);
+        return match ? [{ number: Number(match[1]), text: match[2] }] : [];
+      });
+      const items = numbered.length ? numbered : [{ number: 1, text: chunk.text }];
+      return JSON.stringify({
+        id, kind: 'exercise', title: chunk.file.replace(/\.pdf$/i, ''),
+        source: { file: chunk.file, pages: page }, goal: '', prerequisites: [], setup: [],
+        visuals: [], commandExplainers: sourceCommands(chunk),
+        tasks: items.map((item, i) => ({
+          id: 'task-' + (i + 1), number: item.number, title: 'Task ' + item.number,
+          instructions: item.text, commands: [], expectedOutput: null,
+          acceptanceCriteria: [], verification: { type: 'manual', commands: [], expect: '' },
+          hint: '', needsTrainerReview: true, sourceRef: chunk.file + ' p. ' + page
+        })), deliverables: []
+      });
+    }
     const lines = chunk.text.split('\n').filter(Boolean);
     const page = pageRef(chunk.pages);
     const steps = lines.flatMap(line => {
@@ -63,11 +113,7 @@ export class MockProvider implements LLMProvider {
         id: 'section-' + number, number, title: chunk.title, pageRef: page, sourceRef: chunk.file + ' p. ' + page,
         notes: lines.filter(s => !/^\d+[.)]\s/.test(s)).slice(0, 4),
         keyTerms: [],
-        visuals: steps.length >= 2 ? [{
-          id: 'steps-' + number, type: 'steps', title: 'Steps in the material',
-          caption: 'Numbered items in source order.',
-          steps: steps.slice(0, 11).map(s => ({ label: String(s.number), detail: s.text }))
-        }] : [],
+        visuals: [], commandExplainers: sourceCommands(chunk),
         activities, quickChecks
       }]
     };

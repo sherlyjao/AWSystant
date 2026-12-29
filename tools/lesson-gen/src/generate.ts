@@ -5,17 +5,21 @@ import type { LLMProvider } from '../../../src/ai/LLMProvider';
 import { lessonSchema } from './schema';
 import type { Chunk, Lesson } from './types';
 
-export const PROMPT_VERSION = 'visual-lesson-v1';
+export const PROMPT_VERSION = 'command-lesson-v4';
+export const COMMAND_SHAPE = {
+  command: 'command from source', whereToRun: 'location if stated', whatItDoes: 'explanation from source',
+  parts: [{ part: 'command part', meaning: null }], expectedOutput: null,
+  sourceRef: 'filename and page', needsTrainerReview: true
+};
 export const OUTPUT_SHAPE = {
   id: 'lesson id', title: 'lesson title', source: { file: 'filename', pages: 'page numbers' },
   objectives: ['objective'],
   sections: [{
     id: 'section id', number: 1, title: 'section title', pageRef: 'page numbers', sourceRef: 'filename and page',
     notes: ['note'], keyTerms: [{ term: 'term', meaning: 'meaning' }],
-    visuals: [{ id: 'visual id', type: 'steps', title: 'title', caption: 'caption',
-      steps: [{ label: 'label', detail: 'detail' }] }],
+    visuals: [], commandExplainers: [COMMAND_SHAPE],
     activities: [{ id: 'activity id', number: 1, title: 'title', instructions: 'instructions',
-      commands: [], expectedOutput: null, verification: { type: 'manual', commands: [], expect: '' },
+      commands: [], commandExplainers: [COMMAND_SHAPE], expectedOutput: null, verification: { type: 'manual', commands: [], expect: '' },
       hint: '', needsTrainerReview: true, sourceRef: 'filename and page' }],
     quickChecks: [{ id: 'check id', question: 'question', options: ['A', 'B'], answerIndex: 0, explanation: 'why' }]
   }]

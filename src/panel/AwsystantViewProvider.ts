@@ -1,22 +1,24 @@
 import * as vscode from 'vscode';
 import { join, resolve } from 'node:path';
+import { access } from 'node:fs/promises';
 import { randomBytes } from 'node:crypto';
 import { z } from 'zod';
 import { loadTraineeLessons } from '../lessons/traineeLoader';
+import { loadExercises } from '../lessons/exerciseLoader';
 import type { TraineeLesson } from '../lessons/traineeTypes';
 import { MockProvider, MockScenario } from '../ai/MockProvider';
 import { completeJson } from '../ai/completeJson';
-import { emptyProgress, recordCheck, stats, Progress } from '../state/progress';
+import { emptyProgress, progressSnapshot, stats, Progress } from '../state/progress';
 import { HostMessage, isPanelMessage } from './messages';
 
-const checkSchema = z.object({ status: z.enum(['pass', 'needs_work']), correct: z.array(z.string()),
-  issues: z.array(z.string()), hint: z.string(), next: z.string() });
 const summarySchema = z.object({ strengths: z.array(z.string()), review: z.array(z.string()), summary: z.string() });
 const explanationSchema = z.object({ explanation: z.string(), mermaid: z.string().optional() });
 const replySchema = z.object({ answer: z.string() });
 
+const viewTheme = z.enum(['vscode', 'royal', 'forest', 'sunset', 'violet', 'mono', 'aurora', 'pulse']);
 export class AwsystantViewProvider implements vscode.WebviewViewProvider {
-  private view?: vscode.WebviewView;
+  private static webviews = new Set<vscode.Webview>();
+  private view?: vscode.WebviewView | vscode.WebviewPanel;
   private lessons: TraineeLesson[] = [];
   private busy = false;
   private pendingExplanation?: { explanation: string; mermaid?: string };
@@ -36,10 +38,22 @@ export class AwsystantViewProvider implements vscode.WebviewViewProvider {
   private async load() {
     const setting = vscode.workspace.getConfiguration('awsystant').get<string>('lessonsPath', 'samples/lessons');
     const root = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath ?? this.context.extensionUri.fsPath;
-    this.lessons = await loadTraineeLessons(resolve(root, setting));
+    const directory = resolve(root, setting);
+    let exercises = await loadExercises(join(directory, 'exercises'));
+    if (!exercises.length && setting === 'samples/lessons') {
+      exercises = await loadExercises(join(this.context.extensionUri.fsPath, 'tools/lesson-gen/out/exercises'));
+    }
+    let hasIndex = true;
+    try { await access(join(directory, 'index.json')); }
+    catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT' || !exercises.length) throw error;
+      hasIndex = false;
+    }
+    const lessons = hasIndex ? await loadTraineeLessons(directory) : [];
+    this.lessons = [...lessons, ...exercises];
     await this.send({ type: 'state', lessons: this.lessons, progress: this.progress });
   }
-  resolveWebviewView(view: vscode.WebviewView): void {
+  resolveWebviewView(view: vscode.WebviewView | vscode.WebviewPanel): void {
     this.view = view;
     const root = this.context.extensionUri;
     const webview = view.webview;
@@ -50,13 +64,27 @@ export class AwsystantViewProvider implements vscode.WebviewViewProvider {
       <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; script-src 'nonce-${nonce}';">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <link rel="stylesheet" href="${asset('main.css')}"></head>
-      <body><main id="app"></main><script nonce="${nonce}" src="${asset('main.js')}"></script></body></html>`;
+      <body><main id="app"></main><script nonce="${nonce}" src="${asset('deck.js')}"></script><script nonce="${nonce}" src="${asset('vendor/mermaid.min.js')}"></script><script nonce="${nonce}" src="${asset('main.js')}"></script></body></html>`;
+    AwsystantViewProvider.webviews.add(webview);
+    view.onDidDispose(() => AwsystantViewProvider.webviews.delete(webview));
     webview.onDidReceiveMessage(async (raw: unknown) => {
+      // View preferences are shared by both layouts and do not affect lesson progress.
+      if (raw && typeof raw === 'object' && 'type' in raw && raw.type === 'viewTheme') {
+        const theme = viewTheme.safeParse('theme' in raw ? raw.theme : undefined);
+        if (theme.success) {
+          await this.context.globalState.update('awsystant.viewTheme', theme.data);
+          for (const target of AwsystantViewProvider.webviews) {
+            await target.postMessage({ type: 'viewTheme', theme: theme.data });
+          }
+        }
+        return;
+      }
       if (!isPanelMessage(raw) || this.busy) return;
       this.busy = true;
       await this.send({ type: 'busy', busy: true });
       try {
         if (raw.type === 'ready') {
+          await webview.postMessage({ type: 'viewTheme', theme: this.context.globalState.get('awsystant.viewTheme', 'vscode') });
           await this.load();
           if (this.pendingExplanation) {
             await this.send({ type: 'explanation', ...this.pendingExplanation });
@@ -69,20 +97,11 @@ export class AwsystantViewProvider implements vscode.WebviewViewProvider {
         const lesson = this.lessons.find(l => l.id === raw.lessonId);
         if (!lesson) throw new Error('Lesson not found. Reload the panel.');
         const p = this.progress[lesson.id] ?? emptyProgress();
-        if (raw.type === 'check' || raw.type === 'manual') {
+        if (raw.type === 'check') {
           const activity = lesson.sections.flatMap(s => s.activities).find(a => a.id === raw.activityId);
           if (!activity) throw new Error('Activity not found.');
-          if (raw.type === 'check' && activity.verification.type !== 'manual') {
-            await this.send({ type: 'error', message: 'Automatic checking is unavailable. Review this step with your trainer.' });
-            return;
-          }
-          const result = await completeJson(this.provider(), {
-            kind: 'check', title: activity.title, passed: raw.type === 'manual',
-            expected: activity.expectedOutput ?? activity.verification.expect, actual: 'Not checked'
-          }, checkSchema);
-          this.progress[lesson.id] = recordCheck(p, activity.id, result.status === 'pass');
-          await this.save();
-          await this.send({ type: 'result', activityId: activity.id, result });
+          if (activity.verification.type === 'manual') return;
+          await this.send({ type: 'error', message: 'Automatic checking is unavailable. This step needs trainer review.' });
         } else if (raw.type === 'answer') {
           const q = lesson.sections.flatMap(s => s.quickChecks).find(q => q.id === raw.questionId);
           if (!q || raw.index < 0 || raw.index >= q.options.length) throw new Error('Question not found.');
@@ -93,8 +112,11 @@ export class AwsystantViewProvider implements vscode.WebviewViewProvider {
           const summary = await completeJson(this.provider(), { kind: 'summary', ...stats(lesson, p) }, summarySchema);
           await this.send({ type: 'summary', lessonId: lesson.id, ...summary });
         } else if (raw.type === 'ask') {
-          if (!lesson.sections.some(s => s.id === raw.sectionId)) throw new Error('Section not found.');
-          const reply = await completeJson(this.provider(), { kind: 'ask', question: raw.question }, replySchema);
+          const section = lesson.sections.find(s => s.id === raw.sectionId);
+          if (!section) throw new Error('Section not found.');
+          const reply = await completeJson(this.provider(), { kind: 'ask', question: raw.question,
+            sectionTitle: section.title, commands: [...(section.commandExplainers ?? []),
+              ...section.activities.flatMap(a => a.commandExplainers ?? [])] }, replySchema);
           await this.send({ type: 'reply', ...reply });
         }
       } catch (error) {
@@ -131,6 +153,6 @@ export class AwsystantViewProvider implements vscode.WebviewViewProvider {
   }
   private async exportProgress() {
     const uri = await vscode.window.showSaveDialog({ defaultUri: vscode.Uri.joinPath(this.context.globalStorageUri, 'awsystant-progress.json'), filters: { JSON: ['json'] } });
-    if (uri) await vscode.workspace.fs.writeFile(uri, Buffer.from(JSON.stringify(this.progress, null, 2)));
+    if (uri) await vscode.workspace.fs.writeFile(uri, Buffer.from(JSON.stringify(progressSnapshot(this.lessons, this.progress), null, 2)));
   }
 }

@@ -1,143 +1,100 @@
 {
   "id": "practice-exercise",
+  "kind": "exercise",
   "title": "Practice exercise",
   "source": {
-    "file": "Invented sample",
+    "file": "Original practice exercise",
     "pages": "1"
   },
   "objectives": [
-    "Review a practice repository."
+    "Review the practice workspace."
   ],
+  "prerequisites": [
+    "Use the practice folder."
+  ],
+  "setup": [],
+  "deliverables": [
+    "A reviewed practice workspace."
+  ],
+  "reflection": [],
+  "criteria": {},
   "sections": [
     {
-      "id": "practice",
+      "id": "exercise",
       "number": 1,
-      "title": "Practice exercise",
-      "pageRef": "Sample 1",
-      "sourceRef": "Sample 1",
-      "notes": [
-        "Review your repository and explain each result."
-      ],
-      "keyTerms": [
-        {
-          "term": "Status",
-          "meaning": "A report of changes in the repository."
-        }
-      ],
-      "visuals": [
-        {
-          "id": "flow",
-          "type": "mermaid",
-          "title": "From files to remote",
-          "caption": "A simplified Git workflow.",
-          "mermaid": "flowchart LR\n  A[Working directory] --> B[Staging area]\n  B --> C[Local repository]\n  C --> D[Remote repository]"
-        },
-        {
-          "id": "graph",
-          "type": "mermaid",
-          "title": "A branch and commits",
-          "caption": "A branch can diverge from the main line.",
-          "mermaid": "gitGraph\n  commit\n  branch practice\n  checkout practice\n  commit"
-        }
-      ],
+      "title": "Review the practice folder",
+      "pageRef": "Practice guide",
+      "sourceRef": "Practice guide, section 1",
+      "notes": [],
+      "keyTerms": [],
+      "visuals": [],
+      "commandExplainers": [],
       "activities": [
         {
-          "id": "practice-1",
+          "id": "exercise-status",
           "number": 1,
-          "title": "Review status",
-          "instructions": "Check which files are staged.",
+          "title": "Inspect the folder",
+          "instructions": "Run the status command in the practice folder.",
           "commands": [
             "git status"
           ],
-          "expectedOutput": "A staged file is listed.",
-          "verification": {
-            "type": "git-state",
-            "commands": [
-              "git status"
-            ],
-            "expect": "A staged file is listed."
-          },
-          "hint": "Review the notes and compare your work with the instructions.",
-          "needsTrainerReview": false,
-          "sourceRef": "Invented sample"
-        },
-        {
-          "id": "practice-2",
-          "number": 2,
-          "title": "Review history",
-          "instructions": "Review the commit history.",
-          "commands": [
-            "git log --oneline"
+          "commandExplainers": [
+            {
+              "command": "git status",
+              "whereToRun": "Terminal",
+              "whatItDoes": "Shows the current state of the practice repository.",
+              "parts": [
+                {
+                  "part": "git",
+                  "meaning": "Runs Git."
+                },
+                {
+                  "part": "status",
+                  "meaning": "Shows the repository status."
+                }
+              ],
+              "sourceRef": "Practice guide, section 2"
+            }
           ],
-          "expectedOutput": "Two commits appear.",
-          "verification": {
-            "type": "git-state",
-            "commands": [
-              "git status"
-            ],
-            "expect": "Two commits appear."
-          },
-          "hint": "Review the notes and compare your work with the instructions.",
-          "needsTrainerReview": false,
-          "sourceRef": "Invented sample"
-        },
-        {
-          "id": "practice-3",
-          "number": 3,
-          "title": "Review branch",
-          "instructions": "Identify the current branch.",
-          "commands": [
-            "git branch"
-          ],
-          "expectedOutput": "The current branch is main.",
-          "verification": {
-            "type": "git-state",
-            "commands": [
-              "git status"
-            ],
-            "expect": "The current branch is main."
-          },
-          "hint": "Review the notes and compare your work with the instructions.",
-          "needsTrainerReview": false,
-          "sourceRef": "Invented sample"
-        },
-        {
-          "id": "practice-4",
-          "number": 4,
-          "title": "Explain the workflow",
-          "instructions": "Explain the path from editing a file to sharing a commit with your trainer.",
-          "commands": [],
           "expectedOutput": null,
           "verification": {
             "type": "manual",
             "commands": [],
-            "expect": "Trainer review"
+            "expect": ""
           },
-          "hint": "Review the notes and compare your work with the instructions.",
+          "hint": "Use the practice folder described in the guide.",
           "needsTrainerReview": true,
-          "sourceRef": "Invented sample"
+          "sourceRef": "Practice exercise, task 1"
+        },
+        {
+          "id": "exercise-notes",
+          "number": 2,
+          "title": "Discuss the result",
+          "instructions": "Describe the result to your trainer.",
+          "commands": [],
+          "commandExplainers": [],
+          "expectedOutput": null,
+          "verification": {
+            "type": "manual",
+            "commands": [],
+            "expect": ""
+          },
+          "hint": "Use the practice folder described in the guide.",
+          "needsTrainerReview": true,
+          "sourceRef": "Practice exercise, task 2"
         }
       ],
       "quickChecks": [
         {
-          "id": "practice-q1",
-          "question": "Where does staging happen?",
+          "id": "exercise-status-check",
+          "question": "What does git status show?",
           "options": [
-            "Locally",
-            "Only on the remote"
+            "The repository status",
+            "A new remote repository",
+            "A new branch"
           ],
           "answerIndex": 0,
-          "explanation": "Staging happens locally."
-        },
-        {
-          "id": "practice-q2",
-          "question": "What does push share?",
-          "options": [
-            "Local commits",
-            "Unstaged edits"
-          ],
-          "answerIndex": 0,
-          "explanation": "Push transfers commits to a remote."
+          "explanation": "The status command reports the current state of the repository."
         }
       ]
     }

@@ -6,7 +6,6 @@ import type { CheckResult } from '../ai/LLMProvider';
 const panelMessage = z.discriminatedUnion('type', [
   z.object({ type: z.literal('ready') }),
   z.object({ type: z.literal('check'), lessonId: z.string(), activityId: z.string() }),
-  z.object({ type: z.literal('manual'), lessonId: z.string(), activityId: z.string() }),
   z.object({ type: z.literal('answer'), lessonId: z.string(), questionId: z.string(), index: z.number().int() }),
   z.object({ type: z.literal('ask'), lessonId: z.string(), sectionId: z.string(), question: z.string() }),
   z.object({ type: z.literal('summary'), lessonId: z.string() }),
