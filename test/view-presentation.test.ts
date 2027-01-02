@@ -5,8 +5,6 @@ import { commandExplainerSchema } from '../src/lessons/commandSchema';
 const deck = require('../media/deck.js') as {
   inlineParts(text: string): { type: string; text: string }[];
   commandSegments(command: string, parts: { part: string }[]): { text: string; part: number }[];
-  readTheme(storage: Storage): string;
-  writeTheme(storage: Storage, name: string): void;
   lightboxState(open?: boolean, scale?: number, x?: number, y?: number): { open: boolean; scale: number; x: number; y: number };
 };
 
@@ -40,15 +38,7 @@ describe('command presentation', () => {
       { part: 'git' }, { part: 'commit' }, { part: '-m' }, { part: '"note"' }
     ]).map(x => x.text).join('')).toBe('git commit -m "note"');
   });
-  it('remembers the preview theme and bounds lightbox zoom', () => {
-    const data = new Map<string, string>();
-    const storage = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => { data.set(k, v); } } as Storage;
-    deck.writeTheme(storage, 'forest');
-    expect(deck.readTheme(storage)).toBe('forest');
-    for (const theme of ['aurora', 'pulse']) {
-      deck.writeTheme(storage, theme);
-      expect(deck.readTheme(storage)).toBe(theme);
-    }
+  it('bounds lightbox zoom', () => {
     expect(deck.lightboxState(true, 8, 2, 3)).toEqual({ open: true, scale: 4, x: 2, y: 3 });
     expect(deck.lightboxState(false).open).toBe(false);
   });

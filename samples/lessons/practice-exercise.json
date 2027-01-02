@@ -94,9 +94,16 @@
             "A new branch"
           ],
           "answerIndex": 0,
-          "explanation": "The status command reports the current state of the repository."
+          "explanation": "The status command reports the current state of the repository.",
+          "optionFeedback": [
+            "",
+            "This option describes a remote repository. Consider what status reports about the current folder.",
+            "This option describes creating a branch. Consider what status reports about the current folder."
+          ]
         }
       ]
     }
-  ]
+  ],
+  "status": "published",
+  "description": "Review the practice task instructions."
 }

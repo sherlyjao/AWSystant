@@ -20,16 +20,27 @@
       existing.push(text); return true;
     });
   }
-  function buildDeck(lesson, section) {
-    const cards = [{ type: 'intro', title: section.title, objectives: lesson.objectives || [] }];
-    for (const command of section.commandExplainers || []) cards.push({ type: 'command', command });
-    if (section.keyTerms?.length) cards.push({ type: 'terms', terms: section.keyTerms });
-    for (const visual of section.visuals || []) {
-      if (['mermaid', 'steps', 'table'].includes(visual.type)) cards.push({ type: 'visual', visual });
+  function quizFeedback(question, selected) {
+    const correct = selected === question.answerIndex;
+    return { correct, explanation: correct ? question.explanation :
+      (question.optionExplanations || question.optionFeedback || [])[selected] || 'This choice needs trainer explanation.',
+      answer: question.options[question.answerIndex] };
+  }
+  function buildNotesDeck(lesson) {
+    const cards = [];
+    for (const section of lesson.sections || []) {
+      const add = card => cards.push({ ...card, sectionId: section.id });
+      add({ type: 'intro', title: section.title });
+      for (const note of sectionContext(lesson, section)) {
+        const words = note.split(/\s+/);
+        for (let i = 0; i < words.length; i += 60) add({ type: 'note', text: words.slice(i, i + 60).join(' ') });
+      }
+      for (const command of section.commandExplainers || []) add({ type: 'command', command });
+      if (section.keyTerms?.length) add({ type: 'terms', terms: section.keyTerms });
+      for (const visual of section.visuals || []) {
+        if (['mermaid', 'steps', 'table'].includes(visual.type)) add({ type: 'visual', visual });
+      }
     }
-    for (const activity of section.activities || []) cards.push({ type: 'activity', activity });
-    for (const question of section.quickChecks || []) cards.push({ type: 'quiz', question });
-    cards.push({ type: 'ask' }, { type: 'complete' });
     return cards;
   }
   // Locate each supplied part in order, keeping the original command unchanged.
@@ -48,20 +59,6 @@
     return Math.max(0, Math.min(Number.isInteger(index) ? index : 0, Math.max(0, length - 1)));
   }
   function move(index, delta, length) { return clamp(index + delta, length); }
-  function remember(state, lessonId, sectionId, index, length) {
-    return { ...state, positions: { ...(state.positions || {}), [JSON.stringify([lessonId, sectionId])]: clamp(index, length) } };
-  }
-  function resume(state, lessonId, sectionId, length) {
-    return clamp(state.positions?.[JSON.stringify([lessonId, sectionId])], length);
-  }
-  const themes = ['vscode', 'royal', 'forest', 'sunset', 'violet', 'mono', 'aurora', 'pulse'];
-  function themeName(value) { return themes.includes(value) ? value : 'vscode'; }
-  function readTheme(storage) {
-    try { return themeName(storage.getItem('awsystant-preview-theme')); } catch { return 'vscode'; }
-  }
-  function writeTheme(storage, value) {
-    try { storage.setItem('awsystant-preview-theme', themeName(value)); } catch { /* Storage may be unavailable. */ }
-  }
   function lightboxState(open = false, scale = 1, x = 0, y = 0) {
     return { open: !!open, scale: Math.max(1, Math.min(4, scale)), x, y };
   }
@@ -76,5 +73,5 @@
     if (last < text.length) parts.push({ type: 'text', text: text.slice(last) });
     return parts;
   }
-  return { sectionContext, buildDeck, commandSegments, clamp, move, remember, resume, themes, themeName, readTheme, writeTheme, lightboxState, inlineParts };
+  return { sectionContext, buildNotesDeck, quizFeedback, commandSegments, clamp, move, lightboxState, inlineParts };
 });

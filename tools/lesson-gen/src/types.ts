@@ -16,10 +16,11 @@ export interface Section {
   id: string; number: number; title: string; pageRef: string; sourceRef: string;
   notes: string[]; keyTerms: { term: string; meaning: string }[];
   visuals: Visual[]; commandExplainers?: CommandExplainer[]; activities: Activity[];
-  quickChecks: { id: string; question: string; options: string[]; answerIndex: number; explanation: string }[];
+  quickChecks: { id: string; question: string; options: string[]; answerIndex: number; explanation: string; optionExplanations?: string[] }[];
 }
 export interface Lesson {
   kind?: 'lesson';
+  status?: 'draft' | 'published'; dueDate?: string; description?: string;
   id: string; title: string; source: { file: string; pages: string };
   objectives: string[]; sections: Section[];
 }

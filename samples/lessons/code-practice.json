@@ -1,0 +1,163 @@
+{
+  "id": "code-practice",
+  "title": "JavaScript greeting practice",
+  "source": {
+    "file": "Invented practice guide",
+    "pages": "1"
+  },
+  "objectives": [
+    "Write a greeting function and document its input and result."
+  ],
+  "sections": [
+    {
+      "id": "greeting",
+      "number": 1,
+      "title": "Write a greeting function",
+      "pageRef": "Practice guide",
+      "sourceRef": "Practice guide, greeting",
+      "notes": [
+        "A function receives an input and can return a value."
+      ],
+      "keyTerms": [],
+      "visuals": [
+        {
+          "id": "greeting-flow",
+          "type": "mermaid",
+          "title": "Greeting function inputs and output",
+          "caption": "The name enters the function and a greeting comes back.",
+          "mermaid": "flowchart LR\n A[Name] --> B[Greeting function] --> C[Greeting text]"
+        }
+      ],
+      "commandExplainers": [
+        {
+          "command": "return 'Hello, ' + name;",
+          "whereToRun": "JavaScript editor",
+          "whatItDoes": "Returns a greeting that includes the supplied name.",
+          "parts": [
+            {
+              "part": "return",
+              "meaning": "Sends the value back to the caller."
+            },
+            {
+              "part": "'Hello, '",
+              "meaning": "The greeting text."
+            },
+            {
+              "part": "+ name",
+              "meaning": "Adds the supplied name."
+            }
+          ],
+          "sourceRef": "Invented practice guide, page 1"
+        }
+      ],
+      "activities": [
+        {
+          "id": "greet-return",
+          "number": 1,
+          "title": "Return a greeting",
+          "instructions": "Open samples/trainee-workspace/Greeting.js. Make greet(name) return 'Hello, ' + name.",
+          "commands": [],
+          "expectedOutput": null,
+          "verification": {
+            "type": "file",
+            "commands": [],
+            "expect": ""
+          },
+          "codeCheck": {
+            "file": "samples/trainee-workspace/Greeting.js",
+            "checks": [
+              {
+                "description": "The greet function is present",
+                "contains": "function greet("
+              },
+              {
+                "description": "The return value includes the greeting and name",
+                "contains": "return 'Hello, ' + name;"
+              }
+            ]
+          },
+          "documentation": {
+            "format": "jsdoc",
+            "summary": "Builds a greeting for a name.",
+            "params": [
+              {
+                "name": "name",
+                "description": "The name to greet."
+              }
+            ],
+            "returns": "The greeting text."
+          },
+          "hint": "Review the return statement and the name parameter.",
+          "needsTrainerReview": false,
+          "sourceRef": "Practice guide, task 1"
+        },
+        {
+          "id": "greet-doc",
+          "number": 2,
+          "title": "Document the function",
+          "instructions": "Add a JSDoc comment above greet. Include a summary, @param name and @returns.",
+          "commands": [],
+          "expectedOutput": null,
+          "verification": {
+            "type": "file",
+            "commands": [],
+            "expect": ""
+          },
+          "codeCheck": {
+            "file": "samples/trainee-workspace/Greeting.js",
+            "checks": [
+              {
+                "description": "A documentation comment is present",
+                "contains": "/**"
+              },
+              {
+                "description": "The name parameter is documented",
+                "contains": "@param name"
+              },
+              {
+                "description": "The return value is documented",
+                "contains": "@returns"
+              }
+            ]
+          },
+          "documentation": {
+            "format": "jsdoc",
+            "summary": "Builds a greeting for a name.",
+            "params": [
+              {
+                "name": "name",
+                "description": "The name to greet."
+              }
+            ],
+            "returns": "The greeting text."
+          },
+          "hint": "Place the comment directly above the function.",
+          "needsTrainerReview": false,
+          "sourceRef": "Practice guide, task 2"
+        }
+      ],
+      "quickChecks": [
+        {
+          "id": "greet-quiz",
+          "question": "What does the name parameter represent?",
+          "options": [
+            "The name to greet",
+            "The function's return type",
+            "The file name"
+          ],
+          "answerIndex": 0,
+          "explanation": "The parameter supplies the name used in the greeting.",
+          "optionExplanations": [
+            "",
+            "A parameter is an input. Return types describe the result.",
+            "The file name identifies the file, not the function's input."
+          ]
+        }
+      ]
+    }
+  ],
+  "kind": "lesson",
+  "status": "published",
+  "description": "Write and document a greeting function.",
+  "dueDate": "2027-01-08"
+}

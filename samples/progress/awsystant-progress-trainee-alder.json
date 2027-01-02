@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "traineeName": "Trainee Alder",
+  "updatedAt": "2027-01-05T09:00:00.000Z",
+  "progress": {
+    "code-practice": {
+      "activities": {},
+      "answers": {},
+      "quizAttempts": {},
+      "answerTimes": {},
+      "updatedAt": "2027-01-05T09:00:00.000Z",
+      "position": {
+        "stage": "notes",
+        "index": 0
+      }
+    }
+  }
+}

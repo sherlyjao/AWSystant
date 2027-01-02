@@ -1,0 +1,96 @@
+{
+  "id": "format-practice",
+  "kind": "lesson",
+  "status": "published",
+  "title": "Format a message",
+  "description": "Practice building a message.",
+  "dueDate": "2027-01-12",
+  "source": {
+    "file": "Invented practice guide",
+    "pages": "1"
+  },
+  "objectives": [
+    "Practice building a message."
+  ],
+  "sections": [
+    {
+      "id": "format-practice-section",
+      "number": 1,
+      "title": "Format a message",
+      "pageRef": "1",
+      "sourceRef": "Invented guide, page 1",
+      "notes": [
+        "A string holds text between quotes."
+      ],
+      "keyTerms": [],
+      "visuals": [],
+      "commandExplainers": [
+        {
+          "command": "const message = 'Ready';",
+          "whereToRun": "JavaScript editor",
+          "whatItDoes": "A string holds text between quotes.",
+          "parts": [
+            {
+              "part": "const",
+              "meaning": "Declares a constant."
+            },
+            {
+              "part": "message",
+              "meaning": "Names the value."
+            },
+            {
+              "part": "'Ready'",
+              "meaning": "The text stored."
+            }
+          ],
+          "sourceRef": "Invented guide, page 1"
+        }
+      ],
+      "activities": [
+        {
+          "id": "format-practice-task",
+          "number": 1,
+          "title": "Write the example",
+          "instructions": "Open samples/trainee-workspace/Format.js and write const message = 'Ready';",
+          "commands": [],
+          "expectedOutput": null,
+          "verification": {
+            "type": "file",
+            "commands": [],
+            "expect": ""
+          },
+          "codeCheck": {
+            "file": "samples/trainee-workspace/Format.js",
+            "checks": [
+              {
+                "description": "The example statement is present",
+                "contains": "const message = 'Ready';"
+              }
+            ]
+          },
+          "hint": "Review the statement shown in the command guide.",
+          "needsTrainerReview": false,
+          "sourceRef": "Invented guide, page 1"
+        }
+      ],
+      "quickChecks": [
+        {
+          "id": "format-practice-quiz",
+          "question": "What does the quoted text represent?",
+          "options": [
+            "A string",
+            "A number",
+            "A function"
+          ],
+          "answerIndex": 0,
+          "explanation": "Quoted text is a string.",
+          "optionExplanations": [
+            "Quoted text is a string.",
+            "This option describes a different operation. Review the example.",
+            "This option describes a different operation. Review the example."
+          ]
+        }
+      ]
+    }
+  ]
+}

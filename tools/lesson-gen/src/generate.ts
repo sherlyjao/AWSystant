@@ -21,7 +21,8 @@ export const OUTPUT_SHAPE = {
     activities: [{ id: 'activity id', number: 1, title: 'title', instructions: 'instructions',
       commands: [], commandExplainers: [COMMAND_SHAPE], expectedOutput: null, verification: { type: 'manual', commands: [], expect: '' },
       hint: '', needsTrainerReview: true, sourceRef: 'filename and page' }],
-    quickChecks: [{ id: 'check id', question: 'question', options: ['A', 'B'], answerIndex: 0, explanation: 'why' }]
+    quickChecks: [{ id: 'check id', question: 'question', options: ['A', 'B'], answerIndex: 0, explanation: 'why',
+      optionExplanations: ['why A is correct', 'what B actually does'] }]
   }]
 };
 

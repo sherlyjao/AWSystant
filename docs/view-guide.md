@@ -1,49 +1,47 @@
 # File guide
 
-## View
+Each item below says in plain language what changed or what the new file does.
 
-- `media/main.js` draws the cards, command explanations, summaries and diagram lightbox. It sends actions to the extension.
-- `media/main.css` controls colors, spacing, command blocks and the narrow and wide layouts.
-- `media/deck.js` builds the card order and helps with navigation, text formatting and saved positions. It keeps extra background on the introduction and skips repeated text.
-- `media/ui-art.js` was removed. The view now keeps only small icons used by controls.
-- `src/panel/AwsystantViewProvider.ts` connects the view to saved progress and exports the review list.
-- `src/panel/messages.ts` lists the messages the view can send. There is no trainee completion message.
-- `src/state/progress.ts` calculates scores and pending reviews. It adds pending reviews to the export without changing the saved progress format.
+## Panel and workflow
 
-## Lesson data
+- `media/main.js` now draws the trainee home, note cards, quiz, activities and task detail. It also handles chat and the browser preview's practice code box.
+- `media/trainer.js` draws the trainer's source, drafts, editor, schedule and progress screens.
+- `media/components.js` contains shared text-safe controls, command cards, diagrams and the enlarge dialog.
+- `media/main.css` styles both roles with VS Code theme variables and responsive spacing.
+- `media/deck.js` builds lesson note cards, formats safe inline code, and supplies quiz feedback and lightbox helpers.
+- `src/panel/AwsystantViewProvider.ts` connects the panel to saved lessons, progress, trainer actions and the existing mock tutor.
+- `src/panel/messages.ts` describes the typed messages exchanged by the panel and extension.
+- `src/extension.ts` refreshes the panel when AWSystant settings change; F5 and the existing full-view command remain available.
 
-- `src/lessons/commandSchema.ts` describes command explanations and flags parts without a meaning for review.
-- `src/lessons/visualSchema.ts` accepts diagrams, steps and tables. It skips unsupported older visuals with a warning.
-- `src/lessons/traineeTypes.ts` reads lesson data and its optional command explanations.
-- `src/lessons/exerciseLoader.ts` turns exercise files into the card data used by the panel.
+## Lesson and trainer data
 
-## Generator
+- `src/lessons/traineeTypes.ts` validates lesson, quiz and activity data, including optional due dates and publication state.
+- `src/lessons/exerciseLoader.ts` adapts exercise JSON files to the common activity screen.
+- `src/lessons/taskTools.ts` checks required text in an open file and formats a copyable documentation comment.
+- `src/state/workflow.ts` decides lesson availability, quiz completion and activity order.
+- `src/state/progress.ts` records quiz and activity attempts and identifies work waiting for trainer review.
+- `src/trainer/materialSource.ts` reads local material or a public page and uses the existing local MockProvider generator to make a draft.
+- `src/trainer/sharedFolder.ts` saves and publishes drafts and reads and writes shared progress JSON files.
+- `tools/lesson-gen/src/providers.ts`, `src/generate.ts`, `src/schema.ts`, `src/types.ts`, `src/assemble.ts` and the two files in `src/prompts/` keep generated option explanations and command cards in the generator output.
 
-- `tools/lesson-gen/src/schema.ts` checks the shape of generated lessons.
-- `tools/lesson-gen/src/types.ts` describes the lesson and activity fields.
-- `tools/lesson-gen/src/exercise.ts` checks exercise drafts and their optional explanations.
-- `tools/lesson-gen/src/generate.ts` supplies the lesson output example used by the generator.
-- `tools/lesson-gen/src/providers.ts` copies recognizable command lines into mock explanations and flags them for review.
-- `tools/lesson-gen/src/assemble.ts` includes command explanations in the readable lesson plan.
-- `tools/lesson-gen/src/prompts/lesson.md` tells the generator when to include explanations and diagrams.
-- `tools/lesson-gen/src/prompts/exercise.md` gives the same guidance for exercises.
-- `tools/lesson-gen/tests/pipeline.test.ts` checks that the mock copies invented command lines in order.
+## Samples, preview, and checks
 
-## Samples and preview
+- `samples/lessons/` has three invented lesson examples and one invented exercise.
+- `samples/trainee-workspace/` has starter source files for the text checks.
+- `samples/trainer-drafts/` and `samples/trainer-material/` give the trainer preview an invented draft and source.
+- `samples/progress/` contains five invented trainee progress records.
+- `scripts/preview.cjs` runs the local browser preview; `scripts/preview-api.js` supplies the selector and preview navigation.
+- `test/trainee-workflow.test.ts` covers locking, activity order, quizzes, manual steps, publishing, scheduling and progress aggregation.
+- `test/deck.test.ts` covers note card order and quiz feedback.
+- `test/view-presentation.test.ts` covers command explanation validation, removed visual compatibility, safe text formatting and lightbox behavior.
+- `README.md` explains setup and both roles; `TESTING.md` gives a manual click-through checklist.
 
-- `samples/lessons/git-basics.json` contains the invented practice workspace lesson and its quiz questions.
-- `samples/lessons/practice-exercise.json` contains an invented exercise with a manual review task and a question.
-- `samples/lessons/index.json` lists the sample files.
-- `scripts/preview.cjs` serves the local sample panel and mock responses.
-- `scripts/preview-api.js` lets the browser act like the VS Code panel and opens sample scenes.
-- `scripts/capture-preview.py` captures the invented samples using Chrome.
-- `docs/screenshots/` contains the refreshed narrow and wide screenshots.
+## Choices and limits
 
-## Tests and instructions
+The lesson index order is used for numbering and sequential unlocking. The trainer schedule controls whether each lesson is visible and its optional due date; there is no separate “selected lesson” field. Lesson items are considered scheduled by default for backwards compatibility.
 
-- `test/deck.test.ts` checks card order and navigation.
-- `test/trainee.test.ts` checks lesson loading and progress, including pending reviews.
-- `test/view-presentation.test.ts` checks command data, text formatting, themes and lightbox state.
-- `README.md` explains how to run the project and how manual review works.
-- `TESTING.md` lists the automated and manual checks.
-- `docs/view-guide.md` describes the files you are reading about here.
+Shared progress uses ordinary JSON files and a manual refresh. There is no login or real-time sync. The link source is intended for public pages; a login redirect gets a save-and-upload message. The local HTML reader is deliberately small and does not reproduce a full browser or private Google Sites content.
+
+The converter and default tutor use the MockProvider. Generated output is a draft; the trainer must review it. Manual tasks are never completed by a trainee and currently keep a lesson from becoming complete. Trainers cannot yet approve manual task work.
+
+The current activity checker searches for specified text in an open file. It does not execute Git commands or run/compile code. The requested read-only Git-state runner is not present in this starter repository, so it was not added as part of the panel changes.

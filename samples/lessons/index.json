@@ -1,9 +1,21 @@
 [
   {
-    "id": "git-basics",
-    "title": "Practice workspace",
-    "sectionCount": 2,
+    "id": "code-practice",
+    "title": "JavaScript greeting practice",
+    "sectionCount": 1,
     "activityCount": 2
+  },
+  {
+    "id": "values-practice",
+    "title": "Store a value",
+    "sectionCount": 1,
+    "activityCount": 1
+  },
+  {
+    "id": "format-practice",
+    "title": "Format a message",
+    "sectionCount": 1,
+    "activityCount": 1
   },
   {
     "id": "practice-exercise",

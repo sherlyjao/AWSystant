@@ -45,6 +45,26 @@
           "default": "samples/lessons",
           "description": "Folder containing lesson JSON files. Relative to the workspace or extension folder."
         },
+        "awsystant.role": {
+          "type": "string", "enum": ["trainee", "trainer"], "default": "trainee",
+          "description": "Choose the trainee or trainer panel."
+        },
+        "awsystant.requirePreviousLesson": {
+          "type": "boolean", "default": true,
+          "description": "Unlock each lesson after the previous lesson is complete."
+        },
+        "awsystant.draftsPath": {
+          "type": "string", "default": ".awsystant/drafts",
+          "description": "Folder for trainer drafts, relative to the workspace."
+        },
+        "awsystant.progressFolder": {
+          "type": "string", "default": "",
+          "description": "Optional shared folder for trainee progress files."
+        },
+        "awsystant.traineeName": {
+          "type": "string", "default": "Trainee",
+          "description": "Name used for this trainee's shared progress file."
+        },
         "awsystant.mockScenario": {
           "type": "string",
           "enum": [
@@ -84,7 +104,7 @@
     }
   },
   "scripts": {
-    "compile": "tsc -p .",
+    "compile": "tsc -p . && npm --prefix tools/lesson-gen run build",
     "test": "vitest run",
     "preview": "npm run compile && node scripts/preview.cjs",
     "vendor:mermaid": "node scripts/vendor-mermaid.cjs"

@@ -1,49 +1,77 @@
-// Browser equivalent of the small VS Code webview API used by the UI.
+// The preview uses the same panel messages, with a local in-memory host.
+const query = new URLSearchParams(location.search);
+const scene = query.get('scene') || 'home';
+const previewRole = query.get('role') || (scene.startsWith('trainer-') ? 'trainer' : 'trainee');
 function acquireVsCodeApi() {
   const key = 'awsystant-preview-view';
+  const emit = data => window.dispatchEvent(new MessageEvent('message', { data }));
   return {
     getState() { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } },
     setState(state) { localStorage.setItem(key, JSON.stringify(state)); },
     async postMessage(message) {
-      if (message.type === 'viewTheme') {
-        AwsystantDeck.writeTheme(localStorage, message.theme);
-        window.dispatchEvent(new MessageEvent('message', { data: message }));
-        return;
-      }
-      if (message.type === 'ready') window.dispatchEvent(new MessageEvent('message', {
-        data: { type: 'viewTheme', theme: AwsystantDeck.readTheme(localStorage) }
-      }));
-      window.dispatchEvent(new MessageEvent('message', { data: { type: 'busy', busy: true } }));
+      if (message.type === 'position') {
+        // Position is also kept locally for immediate navigation.
+      } else emit({ type: 'busy', busy: true });
       try {
-        const response = await fetch('/message', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(message) });
+        const task = activities().find(a => a.id === message.activityId);
+        const body = message.type === 'check' && task?.codeCheck
+          ? { ...message, code: previewDrafts[task.codeCheck.file] || '' } : message;
+        const response = await fetch('/message?scene=' + encodeURIComponent(scene) + '&role=' + previewRole,
+          { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         if (!response.ok) throw new Error('Preview request failed.');
         for (const m of await response.json()) {
           if (m.type === 'copy') await navigator.clipboard.writeText(m.text);
-          else if (m.type === 'export') {
-            const url = URL.createObjectURL(new Blob([JSON.stringify(m.progress, null, 2)], { type: 'application/json' }));
-            const a = document.createElement('a'); a.href = url; a.download = 'awsystant-progress.json'; a.click(); URL.revokeObjectURL(url);
-          } else window.dispatchEvent(new MessageEvent('message', { data: m }));
+          else emit(m);
         }
-      } catch {
-        window.dispatchEvent(new MessageEvent('message', { data: { type: 'error', message: 'Preview request failed. Try again.' } }));
-      } finally {
-        window.dispatchEvent(new MessageEvent('message', { data: { type: 'busy', busy: false } }));
-      }
+      } catch { emit({ type: 'error', message: 'Preview request failed. Try again.' }); }
+      finally { if (message.type !== 'position') emit({ type: 'busy', busy: false }); }
     }
   };
 }
-
-// Optional links open a sample card directly.
-window.addEventListener('message', event => {
-  const scene = new URLSearchParams(location.search).get('scene');
-  if (event.data.type !== 'state' || !scene || window.previewSceneOpened) return;
-  window.previewSceneOpened = true;
+let previewOpened = false;
+window.addEventListener('message', e => {
+  if (e.data.type === 'previewFiles') Object.assign(previewDrafts, e.data.files);
+  if (e.data.type !== 'busy' || e.data.busy || previewOpened || !lessons.length) return;
+  previewOpened = true;
   queueMicrotask(() => {
-    if (!lessons.length) return;
-    openLesson(lessons[0]);
-    if (scene === 'no-visual') { openSection(lessons[0].sections[1]); goCard(0); return; }
-    const i = cards().findIndex(c => scene === 'diagram' ? c.type === 'visual' :
-      scene === 'manual' ? c.type === 'activity' && c.activity.verification.type === 'manual' : c.type === scene);
-    if (i >= 0) goCard(i);
+    if (scene === 'trainer-edit' && trainerData.drafts.length) {
+      trainerDraft = JSON.parse(JSON.stringify(trainerData.drafts[0])); trainerTab = 'edit'; render(); return;
+    }
+    if (scene === 'trainer-drafts') { trainerTab = 'drafts'; render(); return; }
+    if (scene === 'trainer-progress') { trainerTab = 'progress'; render(); return; }
+    if (scene === 'trainer-schedule') { trainerTab = 'schedule'; render(); return; }
+    if (scene.startsWith('trainer-') || scene.startsWith('home')) return;
+    openLesson(lessons[0].id, false);
+    if (scene === 'quiz' || scene === 'quiz-wrong' || scene === 'quiz-correct') {
+      go('quiz');
+      if (scene !== 'quiz') {
+        const q = questions()[0]; if (!q) return;
+        feedback = scene === 'quiz-correct' ? q.answerIndex : (q.answerIndex + 1) % q.options.length;
+        send({ type: 'answer', lessonId, questionId: q.id, index: feedback });
+      }
+    } else if (scene === 'notes-command' || scene === 'notes-diagram') {
+      const at = notes().findIndex(c => c.type === (scene === 'notes-command' ? 'command' : 'visual'));
+      if (at >= 0) go('notes', at);
+    } else if (scene === 'activities') go('activities');
+    else if (scene === 'activity-pass' || scene === 'activity-needs') {
+      const a = activities()[0]; go('activity', 0, a.id);
+      if (scene === 'activity-pass' && a.codeCheck) {
+        previewDrafts[a.codeCheck.file] = "export function greet(name) { return 'Hello, ' + name; }";
+      }
+      send({ type: 'check', lessonId, activityId: a.id });
+    }
   });
+});
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.getElementById('preview-nav'), label = document.createElement('label');
+  label.textContent = 'Preview screen ';
+  const select = document.createElement('select');
+  const scenes = ['home', 'home-available', 'notes', 'notes-command', 'notes-diagram', 'quiz', 'quiz-wrong', 'quiz-correct', 'activities',
+    'activity-needs', 'activity-pass', 'trainer-source', 'trainer-drafts', 'trainer-edit', 'trainer-schedule', 'trainer-progress'];
+  for (const s of scenes) {
+    const option = document.createElement('option'); option.value = s; option.textContent = s.replace(/-/g, ' ');
+    option.selected = s === scene; select.append(option);
+  }
+  select.addEventListener('change', () => { location.href = '/?scene=' + encodeURIComponent(select.value); });
+  label.append(select); nav.append(label);
 });

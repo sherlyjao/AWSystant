@@ -1,0 +1,96 @@
+{
+  "id": "sample-draft",
+  "kind": "lesson",
+  "status": "draft",
+  "title": "Practice a constant",
+  "description": "Practice declaring a constant.",
+  "dueDate": "2027-01-12",
+  "source": {
+    "file": "Invented practice guide",
+    "pages": "1"
+  },
+  "objectives": [
+    "Practice declaring a constant."
+  ],
+  "sections": [
+    {
+      "id": "values-practice-section",
+      "number": 1,
+      "title": "Store a value",
+      "pageRef": "1",
+      "sourceRef": "Invented guide, page 1",
+      "notes": [
+        "A constant gives a name to a value."
+      ],
+      "keyTerms": [],
+      "visuals": [],
+      "commandExplainers": [
+        {
+          "command": "const count = 3;",
+          "whereToRun": "JavaScript editor",
+          "whatItDoes": "A constant gives a name to a value.",
+          "parts": [
+            {
+              "part": "const",
+              "meaning": "Declares a constant."
+            },
+            {
+              "part": "count",
+              "meaning": "Names the value."
+            },
+            {
+              "part": "3",
+              "meaning": "The number stored."
+            }
+          ],
+          "sourceRef": "Invented guide, page 1"
+        }
+      ],
+      "activities": [
+        {
+          "id": "values-practice-task",
+          "number": 1,
+          "title": "Write the example",
+          "instructions": "Open samples/trainee-workspace/Values.js and write const count = 3;",
+          "commands": [],
+          "expectedOutput": null,
+          "verification": {
+            "type": "file",
+            "commands": [],
+            "expect": ""
+          },
+          "codeCheck": {
+            "file": "samples/trainee-workspace/Values.js",
+            "checks": [
+              {
+                "description": "The example statement is present",
+                "contains": "const count = 3;"
+              }
+            ]
+          },
+          "hint": "Review the statement shown in the command guide.",
+          "needsTrainerReview": false,
+          "sourceRef": "Invented guide, page 1"
+        }
+      ],
+      "quickChecks": [
+        {
+          "id": "values-practice-quiz",
+          "question": "What does const declare?",
+          "options": [
+            "A constant",
+            "A loop",
+            "A function"
+          ],
+          "answerIndex": 0,
+          "explanation": "The const keyword declares a constant.",
+          "optionExplanations": [
+            "The const keyword declares a constant.",
+            "This option describes a different operation. Review the example.",
+            "This option describes a different operation. Review the example."
+          ]
+        }
+      ]
+    }
+  ]
+}

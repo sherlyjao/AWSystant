@@ -34,6 +34,9 @@ export class MockProvider implements LLMProvider {
     }
     if (input.kind === 'ask') {
       const question = String(input.question ?? '').toLowerCase();
+      if (input.task && /hint|help|stuck|how|what|why/.test(question)) {
+        return JSON.stringify({ answer: String(input.task.hint || input.task.instructions || 'Review the task instructions with your trainer.') });
+      }
       const commands: { command: string; whatItDoes: string }[] = Array.isArray(input.commands) ? input.commands : [];
       const match = commands.find(c => question.includes(c.command.toLowerCase())) ||
         commands.find(c => c.command.split(/\s+/).slice(1).some(part => part.length > 2 && question.includes(part.toLowerCase())));

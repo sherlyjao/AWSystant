@@ -4,6 +4,10 @@ import { AwsystantViewProvider } from './panel/AwsystantViewProvider';
 export function activate(context: vscode.ExtensionContext): void {
   const panel = new AwsystantViewProvider(context);
   context.subscriptions.push(
+    vscode.workspace.onDidChangeConfiguration(event => {
+      if (event.affectsConfiguration('awsystant')) void panel.refresh().catch(error =>
+        vscode.window.showErrorMessage(String(error)));
+    }),
     vscode.window.registerWebviewViewProvider('awsystant.lesson', panel),
     vscode.commands.registerCommand('awsystant.explainSelection', () => panel.explainSelection()),
     vscode.commands.registerCommand('awsystant.resetProgress', () => panel.resetProgress()),

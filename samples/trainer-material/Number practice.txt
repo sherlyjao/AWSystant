@@ -1,0 +1,4 @@
+Number practice
+1. Store a number in a constant.
+2. Read the stored number.
+3. Show the number in a message.

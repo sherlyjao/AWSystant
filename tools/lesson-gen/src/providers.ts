@@ -102,10 +102,15 @@ export class MockProvider implements LLMProvider {
     }));
     const quickChecks = steps.length >= 3 && new Set(steps.map(s => s.text)).size === steps.length ? [
       { id: 'first', question: 'Which item is listed first?', options: steps.slice(0, 3).map(s => s.text),
-        answerIndex: 0, explanation: 'It is the first numbered item in this section.' },
+        answerIndex: 0, explanation: 'It is the first numbered item in this section.',
+        optionExplanations: ['This is the first item.', 'This is the second item.', 'This is the third item.'] },
       { id: 'third', question: 'Which item is listed third?', options: steps.slice(0, 3).map(s => s.text),
-        answerIndex: 2, explanation: 'It is the third numbered item in this section.' }
-    ] : [];
+        answerIndex: 2, explanation: 'It is the third numbered item in this section.',
+        optionExplanations: ['This is the first item.', 'This is the second item.', 'This is the third item.'] }
+    ] : lines.length ? [{ id: 'opening', question: 'Which text appears at the start of this section?',
+      options: [lines[0], 'No text is provided.'], answerIndex: 0,
+      explanation: 'This is the opening text in the source section.',
+      optionExplanations: ['This is the opening text.', 'The source contains text.'] }] : [];
     const lesson: Lesson = {
       id, title: chunk.file.replace(/\.pdf$/i, ''), source: { file: chunk.file, pages: page },
       objectives: [],

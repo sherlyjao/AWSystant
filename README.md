@@ -1,42 +1,48 @@
 # AWSystant
 
-AWSystant is a VS Code panel for working through coding lessons and practice exercises. The current trainee view uses the MockProvider. The sample content is invented for this project.
+AWSystant is a VS Code panel for trainee lessons and exercises, with a small trainer workspace for preparing and publishing practice. It uses invented sample content and the MockProvider; this project makes no external AI requests.
 
-## Open the extension
+## Start the extension
 
-1. Open this folder in VS Code with Node.js 20 or newer installed.
-2. Run `npm install` and `npm run compile` in the terminal.
-3. Press F5 to open the Extension Development Host.
-4. Select AWSystant in the activity bar and open Lessons.
+1. Install Node.js 20 or newer.
+2. Run `npm install` in this folder.
+3. Run `npm install --prefix tools/lesson-gen` to install the existing local material converter's dependencies.
+4. Run `npm run compile`, open the project in VS Code, and press F5.
+5. In the Extension Development Host, open AWSystant from the activity bar.
 
-Use Continue to open a card deck. Back, Next, the arrow keys and Map move between cards. The panel remembers your last card. The palette button changes the colors. Run **AWSystant: Open in full view** from the Command Palette for an editor tab.
+For browser preview, run `npm run preview` and open [http://127.0.0.1:4173](http://127.0.0.1:4173). Use the selector at the top to open trainee and trainer examples, including quiz feedback, task checking, draft editing, scheduling and progress. Preview edits stay in memory. Resize to about 300px or 900px.
 
-## Try the browser preview
+## Trainee flow
 
-Run `npm run preview` and open http://127.0.0.1:4173. Resize the browser to compare the narrow and wide layouts. Direct sample links are available for [commands](http://127.0.0.1:4173/?scene=command), [quiz questions](http://127.0.0.1:4173/?scene=quiz), [asking the tutor](http://127.0.0.1:4173/?scene=ask), [manual review](http://127.0.0.1:4173/?scene=manual) and [diagrams](http://127.0.0.1:4173/?scene=diagram).
+Home lists lessons and exercises. With `awsystant.requirePreviousLesson` enabled (the default), each next item unlocks after the previous one is complete. A lesson needs every quiz answer correct and every non-manual activity passed. Exercises open directly to their activity list. Manual tasks say “Waiting for trainer review”; trainees have no button to mark them done.
 
-The trainee view keeps additional background on the introduction card when it adds information. Repeated notes do not get their own cards. Quick checks show feedback after an answer is selected. The mock tutor can explain commands listed in the current section.
+Lesson notes appear as cards, followed by the mini quiz and then activities. Wrong quiz answers explain the choice and show the correct answer; retry until correct. Activities can show code references, expected output, a text-based code check, a Javadoc or JSDoc comment draft, and a mock question box. The extension reads open workspace text for a code check, but never edits trainee files.
 
-## Commands and review
+## Trainer setup
 
-Command cards show the command, where to run it when known, an explanation and selectable parts. Expected output and tips appear when supplied. Activity commands have an **Explain this command** disclosure. Diagrams appear for setup or structure and can be enlarged with the expand button or by selecting the diagram.
+Set `awsystant.role` to `trainer` in VS Code Settings and reload the panel. **Source** can select local PDF, HTML, text or Markdown files, or accept a public URL. Login-protected pages must be saved and uploaded instead; AWSystant does not store credentials or cookies. **Convert to cards** uses the existing local generator and MockProvider to create a draft. Review the draft fields, then choose **Approve and publish** to make it available to trainees. Review markers mean trainer attention is needed. Conversion is a draft, not an approved training plan.
 
-A manual activity displays **Waiting for trainer review**. Trainees cannot mark it complete. It does not prevent moving to the next card. The summary and exported progress list manual activities as pending trainer review. A future trainer-side feature may record a trainer's decision. That feature is not built yet.
+The panel also has a schedule screen. Set a due date and choose whether an item appears in the trainee list. The lesson index order determines lesson numbers and unlock order.
 
-Automatic activity checking is unavailable in the current extension checkout. A nonmanual activity can request a check, but the panel reports that it is unavailable. The mock preview and tests do not run commands in a trainee workspace.
+## Shared progress folder
 
-## Lesson data
+Set `awsystant.progressFolder` to the same shared folder for trainer and trainee computers. Set `awsystant.traineeName` separately on each trainee computer. After a progress change the extension writes `awsystant-progress-<name>.json`; trainer mode reads those files when refreshed. This is a file-based demo, not live sync or authenticated storage. `samples/progress/` contains five invented records for preview.
 
-The default sample folder is `samples/lessons/`. Set `awsystant.lessonsPath` in VS Code to use another folder. Lessons and exercises can include optional `commandExplainers` on a section or activity.
+Useful settings:
 
-Each explainer has `command`, `whatItDoes`, `parts` and `sourceRef`. Optional fields include `whereToRun`, `expectedOutput` and `watchOut`. A part has a `part` and a `meaning`. Set the meaning to null and `needsTrainerReview` to true when the source does not explain it.
+- `awsystant.lessonsPath`: published lesson folder; default `samples/lessons`.
+- `awsystant.draftsPath`: trainer draft folder; default `.awsystant/drafts`.
+- `awsystant.progressFolder`: optional shared progress folder; default empty.
+- `awsystant.traineeName`: file name label; default `Trainee`.
+- `awsystant.requirePreviousLesson`: gate later items; default true.
+- `awsystant.role`: `trainee` or `trainer`; default trainee.
 
-Supported visuals are Mermaid diagrams, steps and tables. Older unsupported visual types are skipped with a console warning. Select **Enlarge** to open a visual, then use Escape, the close button or the surrounding backdrop to close it.
+## Checks, privacy and future work
 
-## Generate drafts
+The current code checker compares required text in an open file; it does not compile or run code. It is a basic practice aid and can give false positives. Activities without a supported check wait for trainer review. A trainer-side way to mark manual work complete is future work, along with real-time sync and authentication.
 
-The separate [lesson generator](tools/lesson-gen/README.md) prepares drafts from local PDFs. Use the mock provider first and review drafts with a trainer. Keep internal materials and generated files in the ignored folders. External AI requires the existing explicit approval settings and is not used by this preview.
+The extension's default tutor is the MockProvider. The lesson generator can have an OpenAI provider, but its safeguards require both `ALLOW_EXTERNAL_AI=yes` and `--confirm-external`; this trainer screen does not call it. Confirm organization approval before sending any training content to an external service.
 
-## Project guide
+## Project files and testing
 
-See [TESTING.md](TESTING.md) for the walkthrough and [the file guide](docs/view-guide.md) for a plain-language explanation of the changed files. Sample screenshots are in [docs/screenshots](docs/screenshots/).
+See [docs/view-guide.md](docs/view-guide.md) for a short explanation of changed and new files. Run `npm run compile` and `npm test`; see [TESTING.md](TESTING.md) for the screen walkthrough.

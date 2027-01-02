@@ -1,35 +1,32 @@
-# Testing the trainee panel
+# AWSystant test checklist
 
-## Build and open
+## Automated
 
-- [ ] Run `npm install`, `npm run compile` and `npm test` from the project folder.
-- [ ] Press F5 and open AWSystant in the Extension Development Host.
-- [ ] Run `npm run preview` and open the printed local address for a browser preview.
-- [ ] Compare the preview at about 300px and at 900px or wider.
-- [ ] Run **AWSystant: Open in full view** in VS Code and compare it with the sidebar.
+- [ ] Run `npm run compile`.
+- [ ] Run `npm test`.
+- [ ] Run `npm run preview`; open [http://127.0.0.1:4173](http://127.0.0.1:4173).
 
-## Cards and commands
+## Trainee screens
 
-- [ ] Open a lesson or exercise. Move with Back, Next and the arrow keys.
-- [ ] Open Map, jump to a card, then reopen the panel and check the saved position.
-- [ ] Copy a command and look for the **Copied** confirmation. Select each command part and read its meaning.
-- [ ] Open **Explain this command** on an activity. Check the expected output and any **Watch out** text.
-- [ ] Check that repeated notes do not create cards. Additional background, when available, is on the introduction card.
-- [ ] Open a manual activity. Confirm it says **Waiting for trainer review**, has no completion button and allows Next.
-- [ ] Open the section and lesson summaries. Check the pending review list, then export `awsystant-progress.json` and inspect its pending review entries.
-- [ ] Answer a quick check incorrectly, then correctly. Review the feedback and quiz score. Ask about a command in the section and review the mock response.
+- [ ] Home shows available, in-progress, complete and locked sample lessons. Locked rows cannot be opened.
+- [ ] Open a lesson. Browse note cards and command cards; copy a command.
+- [ ] Use the last note card's Mini Quiz button. Pick a wrong choice, read what that choice does, retry, then answer correctly.
+- [ ] Open the activity list. Earlier unfinished activities keep later ones locked.
+- [ ] In the activity, compare the starter code, use **Check progress**, then edit the file yourself and check again.
+- [ ] The exercise starts at the activity list and its manual task says **Waiting for trainer review**. There is no trainee action that marks it complete.
+- [ ] Try the invented setup diagram's enlarge button and press Escape; focus should return to the button.
+- [ ] Ask a question and confirm the short mock response.
+- [ ] Resize preview to about 300px and 900px. In VS Code, try a light, dark and high-contrast theme.
 
-## Appearance and keyboard
+## Trainer screens
 
-- [ ] Switch palettes in the sidebar and full view. Reopen the panel and check that the choice is retained.
-- [ ] Check text and buttons in light, dark and high-contrast VS Code themes. High-contrast mode uses the editor colors.
-- [ ] Open the palette with the keyboard, choose a radio option and close with Escape.
-- [ ] Open a diagram using its expand button or the diagram itself. Try zoom and drag, then close with Escape, the X or the backdrop.
-- [ ] Check that focus returns to Enlarge after closing. Tab through controls and check the visible focus indicators.
-- [ ] Enable reduced motion and confirm transitions are disabled.
+- [ ] Set `awsystant.role` to `trainer` and reload.
+- [ ] Select a local invented file or use the sample source; convert it to a draft.
+- [ ] Edit the title, notes, quiz options, activity, or command. Reorder or delete a card and add a note. Review marked items.
+- [ ] Save, reopen, then approve and publish a draft. Check that it appears in trainee mode after changing role.
+- [ ] Schedule a due date and toggle whether that lesson appears for trainees.
+- [ ] Open Progress and refresh. Five invented trainee records should appear when `awsystant.progressFolder` points at `samples/progress`.
 
-## Automated checks and limits
+## What the checks mean
 
-The tests cover card navigation, command formatting and data, unsupported visual skipping, manual review progress and export, and the mock generator. Automatic activity checking is currently unavailable in the extension. Verify the VS Code interactions manually in an Extension Development Host.
-
-The screenshots in `docs/screenshots/` use invented sample content. On macOS, with Chrome and sips installed, run `python3 scripts/capture-preview.py` to refresh them.
+The automated checks exercise lesson locking, quiz attempts and feedback, activity order, manual-review behavior, draft publishing, schedule persistence and progress aggregation. The code checker only searches for specified text in the open file: it does not run or compile trainee code. Shared-folder progress is file-based, so refresh the trainer view after files are written.

@@ -94,7 +94,12 @@
             "Shows the current status"
           ],
           "answerIndex": 0,
-          "explanation": "git init creates the local repository in the current folder."
+          "explanation": "git init creates the local repository in the current folder.",
+          "optionFeedback": [
+            "",
+            "Uploading sends changes to a remote. This step is about setting up the local folder.",
+            "Showing status inspects a repository. This step is about creating one."
+          ]
         },
         {
           "id": "setup-location",
@@ -105,7 +110,12 @@
             "In the VS Code settings search"
           ],
           "answerIndex": 0,
-          "explanation": "Use the terminal in the practice folder for this example."
+          "explanation": "Use the terminal in the practice folder for this example.",
+          "optionFeedback": [
+            "",
+            "The address bar is for web addresses. This command needs a terminal.",
+            "Settings search finds preferences. This command needs a terminal."
+          ]
         }
       ]
     },
@@ -184,7 +194,12 @@
             "git --version"
           ],
           "answerIndex": 1,
-          "explanation": "git status shows the current state of the repository."
+          "explanation": "git status shows the current state of the repository.",
+          "optionFeedback": [
+            "This command initializes a repository. The question asks about inspecting its state.",
+            "",
+            "This displays the installed Git version. The question asks about the repository state."
+          ]
         },
         {
           "id": "review-purpose",
@@ -195,7 +210,12 @@
             "The VS Code color theme"
           ],
           "answerIndex": 0,
-          "explanation": "The status output describes the current state of the repository."
+          "explanation": "The status output describes the current state of the repository.",
+          "optionFeedback": [
+            "",
+            "Browser history does not describe the repository.",
+            "The color theme changes the editor appearance. Look at the command output."
+          ]
         }
       ]
     }

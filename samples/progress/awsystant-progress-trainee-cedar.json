@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "traineeName": "Trainee Cedar",
+  "updatedAt": "2027-01-05T09:00:00.000Z",
+  "progress": {
+    "code-practice": {
+      "activities": {
+        "greet-return": {
+          "status": "pass",
+          "attempts": 1,
+          "updatedAt": "2027-01-05T09:00:00.000Z"
+        },
+        "greet-doc": {
+          "status": "pass",
+          "attempts": 1,
+          "updatedAt": "2027-01-05T09:00:00.000Z"
+        }
+      },
+      "answers": {
+        "greet-quiz": 0
+      },
+      "quizAttempts": {
+        "greet-quiz": 1
+      },
+      "answerTimes": {
+        "greet-quiz": "2027-01-05T09:00:00.000Z"
+      },
+      "updatedAt": "2027-01-05T09:00:00.000Z",
+      "position": {
+        "stage": "activities",
+        "index": 0
+      }
+    },
+    "values-practice": {
+      "activities": {
+        "values-practice-task": {
+          "status": "pass",
+          "attempts": 1,
+          "updatedAt": "2027-01-05T09:00:00.000Z"
+        }
+      },
+      "answers": {
+        "values-practice-quiz": 0
+      },
+      "quizAttempts": {
+        "values-practice-quiz": 1
+      },
+      "answerTimes": {
+        "values-practice-quiz": "2027-01-05T09:00:00.000Z"
+      },
+      "updatedAt": "2027-01-05T09:00:00.000Z",
+      "position": {
+        "stage": "activities",
+        "index": 0
+      }
+    },
+    "format-practice": {
+      "activities": {},
+      "answers": {},
+      "quizAttempts": {},
+      "answerTimes": {},
+      "updatedAt": "2027-01-05T09:00:00.000Z",
+      "position": {
+        "stage": "notes",
+        "index": 0
+      }
+    }
+  }
+}

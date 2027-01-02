@@ -1,35 +1,35 @@
 import { describe, expect, it } from 'vitest';
 
 const deck = require('../media/deck.js') as {
+  buildNotesDeck: (lesson: object) => { type: string }[];
   sectionContext: (lesson: object, section: object) => string[];
-  buildDeck: (lesson: object, section: object) => { type: string }[];
+  quizFeedback: (question: object, selected: number) => { correct: boolean; explanation: string; answer: string };
   move: (index: number, delta: number, length: number) => number;
-  remember: (state: object, lesson: string, section: string, index: number, length: number) => object;
-  resume: (state: object, lesson: string, section: string, length: number) => number;
 };
 
 describe('card flow', () => {
-  it('builds cards in learning order', () => {
-    const cards = deck.buildDeck({ objectives: [] }, {
-      notes: ['A note'], keyTerms: [{ term: 'A' }], visuals: [{ type: 'mermaid' }], commandExplainers: [{ command: 'git status' }],
-      activities: [{}], quickChecks: [{}]
-    });
-    expect(cards.map(c => c.type)).toEqual(['intro', 'command', 'terms', 'visual', 'activity', 'quiz', 'ask', 'complete']);
+  it('keeps quiz and activities out of the notes deck', () => {
+    const cards = deck.buildNotesDeck({ objectives: [], sections: [{
+      id: 's', title: 'Practice', notes: ['A short idea.'], commandExplainers: [{ command: 'demo' }],
+      keyTerms: [{ term: 'A' }], visuals: [{ type: 'mermaid' }], activities: [{}], quickChecks: [{}]
+    }] });
+    expect(cards.map(c => c.type)).toEqual(['intro', 'note', 'command', 'terms', 'visual']);
   });
-  it('keeps unique background without adding repetitive note cards', () => {
+  it('does not repeat command explanations in notes', () => {
     expect(deck.sectionContext({ objectives: [] }, { title: 'Review status',
       commandExplainers: [{ whatItDoes: 'Shows the repository status.' }],
       notes: ['Shows the repository status.', 'The folder can contain several files.', 'The folder can contain several files.'] }))
       .toEqual(['The folder can contain several files.']);
   });
+  it('explains the selected wrong option and identifies the correct answer', () => {
+    const q = { options: ['A', 'B'], answerIndex: 0, explanation: 'A is correct.',
+      optionExplanations: ['A is correct.', 'B describes a different step.'] };
+    expect(deck.quizFeedback(q, 1)).toEqual({ correct: false, explanation: 'B describes a different step.', answer: 'A' });
+    expect(deck.quizFeedback(q, 0).correct).toBe(true);
+  });
   it('keeps navigation inside the deck', () => {
     expect(deck.move(0, -1, 4)).toBe(0);
     expect(deck.move(3, 1, 4)).toBe(3);
     expect(deck.move(1, 1, 4)).toBe(2);
-  });
-  it('remembers each section independently and clamps old positions', () => {
-    const state = deck.remember({}, 'one', 'a', 3, 5);
-    expect(deck.resume(state, 'one', 'a', 2)).toBe(1);
-    expect(deck.resume(state, 'one', 'b', 5)).toBe(0);
   });
 });

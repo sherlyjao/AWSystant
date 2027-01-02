@@ -8,15 +8,16 @@ import { isPanelMessage } from '../src/panel/messages';
 import { z } from 'zod';
 
 describe('trainee lessons', () => {
-  it('loads both sample lessons and tracks progress', async () => {
+  it('loads the sample lessons and tracks progress', async () => {
     const lessons = await loadTraineeLessons(resolve('samples/lessons'));
-    expect(lessons.map(l => l.title)).toEqual(['Practice workspace', 'Practice exercise']);
-    const section = lessons[0].sections[0];
+    expect(lessons.map(l => l.title)).toEqual(['JavaScript greeting practice', 'Store a value', 'Format a message', 'Practice exercise']);
+    const lesson = lessons.find(l => l.id === 'practice-exercise')!;
+    const section = lesson.sections[0];
     const p = recordActivityCheck(emptyProgress(), section.activities[0], true);
     expect(sectionStatus(section, p)).toBe('not started');
-    expect(stats(lessons[0], p).passed).toBe(0);
-    expect(stats(lessons[0], p).pendingTrainerReview).toHaveLength(2);
-    expect(progressSnapshot(lessons, {})[lessons[0].id].pendingTrainerReview).toHaveLength(2);
+    expect(stats(lesson, p).passed).toBe(0);
+    expect(stats(lesson, p).pendingTrainerReview).toHaveLength(2);
+    expect(progressSnapshot(lessons, {})[lesson.id].pendingTrainerReview).toHaveLength(2);
   });
   it('validates messages', () => {
     expect(isPanelMessage({ type: 'ready' })).toBe(true);
@@ -57,7 +58,7 @@ describe('mock replies', () => {
 });
 
 it('keeps manual activities pending even when older progress marked them passed', async () => {
-  const [lesson] = await loadTraineeLessons(resolve('samples/lessons'));
+  const lesson = (await loadTraineeLessons(resolve('samples/lessons'))).find(l => l.id === 'practice-exercise')!;
   const activity = lesson.sections[0].activities[0];
   const legacy = { activities: { [activity.id]: { status: 'pass' as const, attempts: 1 } }, answers: {} };
   expect(recordActivityCheck(emptyProgress(), activity, true)).toEqual(emptyProgress());

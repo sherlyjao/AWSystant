@@ -20,11 +20,12 @@ const activity = z.object({
 
 const quickCheck = z.object({
   id: z.string(), question: z.string(), options: z.array(z.string()).min(2),
-  answerIndex: z.number().int().nonnegative(), explanation: z.string()
-}).refine(q => q.answerIndex < q.options.length, 'Invalid answer index');
+  answerIndex: z.number().int().nonnegative(), explanation: z.string(), optionExplanations: z.array(z.string()).optional()
+}).refine(q => q.answerIndex < q.options.length && (!q.optionExplanations || q.optionExplanations.length === q.options.length), 'Invalid answer options');
 
 export const lessonSchema = z.object({
   kind: z.literal('lesson').default('lesson'),
+  status: z.enum(['draft', 'published']).optional(), dueDate: z.string().optional(), description: z.string().optional(),
   id: z.string().min(1), title: z.string().min(1),
   source: z.object({ file: z.string().min(1), pages: z.string().min(1) }),
   objectives: z.array(z.string()),

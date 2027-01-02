@@ -1,20 +1,31 @@
 import type { Activity, Section, TraineeLesson } from '../lessons/traineeTypes';
 
-export interface ActivityProgress { status: 'pass' | 'needs_work'; attempts: number }
+export interface ActivityProgress { status: 'pass' | 'needs_work'; attempts: number; updatedAt?: string }
 export interface LessonProgress {
   activities: Record<string, ActivityProgress>;
   answers: Record<string, number>;
+  quizAttempts?: Record<string, number>;
+  answerTimes?: Record<string, string>;
+  updatedAt?: string;
+  position?: { stage: 'notes' | 'quiz' | 'activities' | 'activity'; index: number; activityId?: string };
 }
 export type Progress = Record<string, LessonProgress>;
 export function emptyProgress(): LessonProgress { return { activities: {}, answers: {} }; }
 export function recordCheck(p: LessonProgress, id: string, passed: boolean): LessonProgress {
-  return { ...p, activities: { ...p.activities, [id]: {
-    status: passed ? 'pass' : 'needs_work', attempts: (p.activities[id]?.attempts ?? 0) + 1
+  const now = new Date().toISOString();
+  return { ...p, updatedAt: now, activities: { ...p.activities, [id]: {
+    status: passed ? 'pass' : 'needs_work', attempts: (p.activities[id]?.attempts ?? 0) + 1, updatedAt: now
   } } };
 }
 // Manual activities are reserved for future trainer review.
 export function recordActivityCheck(p: LessonProgress, activity: Activity, passed: boolean): LessonProgress {
   return activity.verification.type === 'manual' ? p : recordCheck(p, activity.id, passed);
+}
+export function recordAnswer(p: LessonProgress, id: string, index: number): LessonProgress {
+  const now = new Date().toISOString();
+  return { ...p, answers: { ...p.answers, [id]: index },
+    updatedAt: now, answerTimes: { ...p.answerTimes, [id]: now },
+    quizAttempts: { ...p.quizAttempts, [id]: (p.quizAttempts?.[id] ?? 0) + 1 } };
 }
 export function pendingReviews(activities: Activity[]) {
   return activities.filter(a => a.verification.type === 'manual').map(a => ({
